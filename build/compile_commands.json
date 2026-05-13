@@ -1,0 +1,14 @@
+[
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\main.cpp.obj -c D:\\Game\\SDLShooter\\src\\main.cpp",
+  "file": "D:/Game/SDLShooter/src/main.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/main.cpp.obj"
+},
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\game.cpp.obj -c D:\\Game\\SDLShooter\\src\\game.cpp",
+  "file": "D:/Game/SDLShooter/src/game.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/game.cpp.obj"
+}
+]
