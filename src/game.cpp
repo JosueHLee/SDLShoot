@@ -106,10 +106,11 @@ void Game::clean()
 {
   // SDL_DestroyTexture(texture);
   IMG_Quit();
-
+  TTF_Quit();
   SDL_DestroyRenderer(renderer);
   SDL_DestroyWindow(window);
   SDL_Quit();
+  
 }
 
 void Game::changeScene(Scene *scene)

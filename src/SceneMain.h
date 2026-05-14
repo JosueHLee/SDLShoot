@@ -4,6 +4,7 @@
 #include "Scene.h"
 #include "Object.h"
 #include "System.h"
+#include <list>
 // #include "game.h"
 //此处解决循环依赖问题，详见前向声明
 class Game;
@@ -21,11 +22,17 @@ class SceneMain : public Scene
     
     void keyboardControl(float deltaTime);
     void frameRateCompute(float deltaTime);
+    void shootProjectilePlayer();
+    void updateProjectilePlayer(float deltaTime);
+    void renderProjectilePlayer();
 
   private:
     Game &game;
-    Player player;
     Background background;
     FrameRate frameRate;
+    
+    Player player;
+    ProjectilePlayer projectilePlayerTemplate;
+    std::list<ProjectilePlayer*> projectilesPlayer;
 };
 #endif
