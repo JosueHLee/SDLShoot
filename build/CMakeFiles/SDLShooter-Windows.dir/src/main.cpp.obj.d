@@ -1,6 +1,6 @@
 CMakeFiles/SDLShooter-Windows.dir/src/main.cpp.obj: \
  D:\Game\SDLShooter\src\main.cpp D:\Game\SDLShooter\src\game.h \
- D:\Game\SDLShooter\src\scene.h D:/Library/SDL2/include/SDL.h \
+ D:\Game\SDLShooter\src\Scene.h D:/Library/SDL2/include/SDL.h \
  D:/Library/SDL2/include/SDL_main.h D:/Library/SDL2/include/SDL_stdinc.h \
  D:/Library/SDL2/include/SDL_config.h \
  D:/Library/SDL2/include/SDL_platform.h \
@@ -196,6 +196,9 @@ CMakeFiles/SDLShooter-Windows.dir/src/main.cpp.obj: \
  D:/Library/SDL2/include/SDL_system.h D:/Library/SDL2/include/SDL_timer.h \
  D:/Library/SDL2/include/SDL_version.h \
  D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
+ D:\Game\SDLShooter\src\SceneMain.h D:\Game\SDLShooter\src\Object.h \
+ D:\Game\SDLShooter\src\System.h D:/Library/SDL2/include/SDL_image.h \
+ D:/Library/SDL2/include/SDL.h D:/Library/SDL2/include/SDL_ttf.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iostream \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ostream \
@@ -305,5 +308,4 @@ CMakeFiles/SDLShooter-Windows.dir/src/main.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/istream \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/istream.tcc \
- D:/Library/SDL2/include/SDL_image.h D:/Library/SDL2/include/SDL.h \
- D:/Library/SDL2/include/SDL_mixer.h D:/Library/SDL2/include/SDL_ttf.h
+ D:/Library/SDL2/include/SDL_mixer.h

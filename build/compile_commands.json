@@ -7,8 +7,26 @@
 },
 {
   "directory": "D:/Game/SDLShooter/build",
-  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\game.cpp.obj -c D:\\Game\\SDLShooter\\src\\game.cpp",
-  "file": "D:/Game/SDLShooter/src/game.cpp",
-  "output": "CMakeFiles/SDLShooter-Windows.dir/src/game.cpp.obj"
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\Game.cpp.obj -c D:\\Game\\SDLShooter\\src\\Game.cpp",
+  "file": "D:/Game/SDLShooter/src/Game.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.obj"
+},
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\SceneMain.cpp.obj -c D:\\Game\\SDLShooter\\src\\SceneMain.cpp",
+  "file": "D:/Game/SDLShooter/src/SceneMain.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj"
+},
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\Object.cpp.obj -c D:\\Game\\SDLShooter\\src\\Object.cpp",
+  "file": "D:/Game/SDLShooter/src/Object.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj"
+},
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\System.cpp.obj -c D:\\Game\\SDLShooter\\src\\System.cpp",
+  "file": "D:/Game/SDLShooter/src/System.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.obj"
 }
 ]

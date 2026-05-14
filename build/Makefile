@@ -128,29 +128,101 @@ SDLShooter-Windows/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/build
 .PHONY : SDLShooter-Windows/fast
 
-src/game.obj: src/game.cpp.obj
-.PHONY : src/game.obj
+src/Game.obj: src/Game.cpp.obj
+.PHONY : src/Game.obj
 
 # target to build an object file
-src/game.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/game.cpp.obj
-.PHONY : src/game.cpp.obj
+src/Game.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.obj
+.PHONY : src/Game.cpp.obj
 
-src/game.i: src/game.cpp.i
-.PHONY : src/game.i
+src/Game.i: src/Game.cpp.i
+.PHONY : src/Game.i
 
 # target to preprocess a source file
-src/game.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/game.cpp.i
-.PHONY : src/game.cpp.i
+src/Game.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.i
+.PHONY : src/Game.cpp.i
 
-src/game.s: src/game.cpp.s
-.PHONY : src/game.s
+src/Game.s: src/Game.cpp.s
+.PHONY : src/Game.s
 
 # target to generate assembly for a file
-src/game.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/game.cpp.s
-.PHONY : src/game.cpp.s
+src/Game.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.s
+.PHONY : src/Game.cpp.s
+
+src/Object.obj: src/Object.cpp.obj
+.PHONY : src/Object.obj
+
+# target to build an object file
+src/Object.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj
+.PHONY : src/Object.cpp.obj
+
+src/Object.i: src/Object.cpp.i
+.PHONY : src/Object.i
+
+# target to preprocess a source file
+src/Object.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.i
+.PHONY : src/Object.cpp.i
+
+src/Object.s: src/Object.cpp.s
+.PHONY : src/Object.s
+
+# target to generate assembly for a file
+src/Object.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.s
+.PHONY : src/Object.cpp.s
+
+src/SceneMain.obj: src/SceneMain.cpp.obj
+.PHONY : src/SceneMain.obj
+
+# target to build an object file
+src/SceneMain.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj
+.PHONY : src/SceneMain.cpp.obj
+
+src/SceneMain.i: src/SceneMain.cpp.i
+.PHONY : src/SceneMain.i
+
+# target to preprocess a source file
+src/SceneMain.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.i
+.PHONY : src/SceneMain.cpp.i
+
+src/SceneMain.s: src/SceneMain.cpp.s
+.PHONY : src/SceneMain.s
+
+# target to generate assembly for a file
+src/SceneMain.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.s
+.PHONY : src/SceneMain.cpp.s
+
+src/System.obj: src/System.cpp.obj
+.PHONY : src/System.obj
+
+# target to build an object file
+src/System.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.obj
+.PHONY : src/System.cpp.obj
+
+src/System.i: src/System.cpp.i
+.PHONY : src/System.i
+
+# target to preprocess a source file
+src/System.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.i
+.PHONY : src/System.cpp.i
+
+src/System.s: src/System.cpp.s
+.PHONY : src/System.s
+
+# target to generate assembly for a file
+src/System.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.s
+.PHONY : src/System.cpp.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -185,9 +257,18 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... SDLShooter-Windows
-	@echo ... src/game.obj
-	@echo ... src/game.i
-	@echo ... src/game.s
+	@echo ... src/Game.obj
+	@echo ... src/Game.i
+	@echo ... src/Game.s
+	@echo ... src/Object.obj
+	@echo ... src/Object.i
+	@echo ... src/Object.s
+	@echo ... src/SceneMain.obj
+	@echo ... src/SceneMain.i
+	@echo ... src/SceneMain.s
+	@echo ... src/System.obj
+	@echo ... src/System.i
+	@echo ... src/System.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

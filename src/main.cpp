@@ -1,7 +1,8 @@
 #include "game.h"
 int main(int argc, char *argv[])
 {
-  Game game = Game();
+  //不用new会将对象存在栈上，不用delete
+  Game& game = Game::getInsatnce();
   game.init();
   game.run();
   return 0;
