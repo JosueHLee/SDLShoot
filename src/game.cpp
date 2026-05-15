@@ -59,6 +59,13 @@ void Game::run()
 {
   while(isRunning)
   {
+    if(status == OVER)
+    {
+      SceneMain *new_scene = new SceneMain();
+      changeScene(new_scene);
+      std::cerr << "game over" << std::endl;
+      status = EXEC;
+    }
     auto frameStart = SDL_GetTicks();
     SDL_Event event;
     handleEvent(&event);

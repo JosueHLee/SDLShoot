@@ -10,6 +10,7 @@ struct Player
   int width = 0;
   int height = 0;
   float speed = 200;//每秒移动的像素值
+  int currentHealth = 3;
 
   Uint32 coolDown = 500; //500ms
   Uint32 lastShootTime = 0;
@@ -22,6 +23,7 @@ struct ProjectilePlayer
   int width = 0;
   int height = 0;
   float speed = 400;
+  int damage = 1; //伤害
 };
 
 struct Enemy
@@ -32,6 +34,7 @@ struct Enemy
   int height = 0;
   float speed = 200; //每秒移动的像素值
   float fluctuation = 50; //速度波动
+  int currentHealth = 2;
 
   Uint32 coolDown = 1000; //1000ms
   Uint32 lastShootTime = 0;
@@ -42,6 +45,7 @@ struct ProjectileEnemy
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
   SDL_FPoint direction = {0, 0}; //归一化的方向向量 [cost, sint]
+  int damage = 1;
 
   int width = 0;
   int height = 0;

@@ -36,6 +36,9 @@ class SceneMain : public Scene
     void computeProjectileDirection(SDL_FPoint &direction, Enemy *&e);
     void updateProjectileEnemy(float deltaTime);
     void renderProjectileEnemy();
+    void destroyProjectileEnemy(Enemy *enemy);
+    //玩家状态检测
+    void updatePlayer();
 
   private:
     Game &game;

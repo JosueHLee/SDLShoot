@@ -39,8 +39,8 @@ class Game
     int getWindowHeight(){return windowHeight;}
     int getFPS(){return FPS;}
     int getMargin(){return margin;}
-    bool getStatus(){return isPause;}
-    void setStatus(bool status){isPause = status;}
+    int getStatus(){return status;}
+    void setStatus(int s_status){status = s_status;}
 
   private:
     Game();
@@ -65,7 +65,7 @@ class Game
     int FPS = 120;
     int frameTime = 1000 / FPS;//每一帧持续的时间
     float deltaTime;//实际经过的时间
-    bool isPause = true;
+    int status = EXEC;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };

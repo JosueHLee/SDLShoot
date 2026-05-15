@@ -105,7 +105,7 @@ void SceneMain::handleEvent(SDL_Event *event)
 }
 void SceneMain::update(float deltaTime)
 {
-  if(!game.getStatus())
+  if(game.getStatus() == PAUSE)
   {
     return;
   }
@@ -116,6 +116,7 @@ void SceneMain::update(float deltaTime)
   updateEnemy(deltaTime);
   shootProjectileEnemy();
   updateProjectileEnemy(deltaTime);
+  updatePlayer();
 }
 void SceneMain::render()
 {
@@ -247,17 +248,7 @@ void SceneMain::keyboardControl(float deltaTime)
   //发射判定
   if(keyboardState[SDL_SCANCODE_J])
   {
-    Uint32 currentShootTime = SDL_GetTicks();
-    if(currentShootTime - player.lastShootTime > player.coolDown)
-    {
-      player.lastShootTime = currentShootTime;
-      //新创建一个子弹加入列表
-      ProjectilePlayer* p = new ProjectilePlayer(projectilePlayerTemplate);
-      p->position = {
-        player.position.x + (float)player.width / 2 - (float)p->width / 2,
-        player.position.y};
-      projectilesPlayer.push_back(p);
-    }
+    shootProjectilePlayer();
   }
 }
 void SceneMain::frameRateCompute(float deltaTime)
@@ -279,6 +270,21 @@ void SceneMain::frameRateCompute(float deltaTime)
   frameRate.height = 16;
   frameRate.width = 23 * frameRate.height;
 }
+
+void SceneMain::shootProjectilePlayer()
+{
+    Uint32 currentShootTime = SDL_GetTicks();
+    if(currentShootTime - player.lastShootTime > player.coolDown)
+    {
+      player.lastShootTime = currentShootTime;
+      //新创建一个子弹加入列表
+      ProjectilePlayer* p = new ProjectilePlayer(projectilePlayerTemplate);
+      p->position = {
+        player.position.x + (float)player.width / 2 - (float)p->width / 2,
+        player.position.y};
+      projectilesPlayer.push_back(p);
+    }
+}
 void SceneMain::updateProjectilePlayer(float deltaTime)
 {
   for(auto it = projectilesPlayer.begin(); it != projectilesPlayer.end();)
@@ -291,7 +297,42 @@ void SceneMain::updateProjectilePlayer(float deltaTime)
     }
     else
     {
-      it++;
+      bool isHit = false;
+      SDL_Rect projectilePlayerRect = {
+        static_cast<int>((*it)->position.x),
+        static_cast<int>((*it)->position.y),
+        (*it)->width,
+        (*it)->height
+      };
+      SDL_Rect enemyRect = {0, 0, 0, 0};
+      /* 
+       * 判断该子弹是否击中敌机，如果击中，则由迭代器删除自动进一
+       * 若未击中，则在外部自行迭代
+       */
+      for(auto eit = enemies.begin(); eit != enemies.end();)
+      {
+        enemyRect.x = (*eit)->position.x;
+        enemyRect.y = (*eit)->position.y;
+        enemyRect.w = (*eit)->width;
+        enemyRect.h = (*eit)->height;
+        //子弹击中敌机,敌机生命值减一，子弹消失
+        if(SDL_HasIntersection(&projectilePlayerRect, &enemyRect))
+        {
+          isHit = true;
+          (*eit)->currentHealth -= (*it)->damage;
+          delete (*it);
+          it = projectilesPlayer.erase(it);
+          break;
+        }
+        else
+        {
+          eit++;
+        }
+      }
+      if(!isHit)
+      {
+        it++;
+      }
     }
   }
 }
@@ -307,6 +348,7 @@ void SceneMain::renderProjectilePlayer()
     SDL_RenderCopy(game.getRenderer(), p->texture, NULL, &projectilePlayerRect);
   }
 }
+
 void SceneMain::renderEnemy()
 {
   for(auto &e : enemies)
@@ -343,12 +385,22 @@ void SceneMain::updateEnemy(float deltaTime)
       delete (*it);
       it = enemies.erase(it);
     }
+    else if((*it)->currentHealth <= 0)
+    {
+      destroyProjectileEnemy((*it));
+      it = enemies.erase(it);
+    }
     else
     {
       it++;
     }
   }
 }
+void SceneMain::destroyProjectileEnemy(Enemy *enemy)
+{
+  delete enemy;
+}
+
 void SceneMain::computeProjectileDirection(SDL_FPoint &direction, Enemy *&e)
 {
   int x = (player.position.x + player.width / 2) - (e->position.x + e->width / 2);;
@@ -392,7 +444,28 @@ void SceneMain::updateProjectileEnemy(float deltaTime)
     }
     else
     {
-      it++;
+      SDL_Rect projectileEnemyRect = {
+        static_cast<int>((*it)->position.x),
+        static_cast<int>((*it)->position.y),
+        (*it)->width,
+         (*it)->height
+      };
+      SDL_Rect playerRect = {
+        static_cast<int>(player.position.x),
+        static_cast<int>(player.position.y),
+        player.width,
+        player.height
+      };
+      if(SDL_HasIntersection(&playerRect, &projectileEnemyRect))
+      {
+        player.currentHealth -= (*it)->damage;
+        delete (*it);
+        it = projectilesEnemy.erase(it);
+      }
+      else
+      {
+        it++;
+      }
     }
   }
 }
@@ -408,5 +481,14 @@ void SceneMain::renderProjectileEnemy()
     };
     float angle = atan2(p->direction.x, p->direction.y) * (180 / M_PI);
     SDL_RenderCopyEx(game.getRenderer(), p->texture, NULL, &pr, -angle, NULL, SDL_FLIP_NONE);
+  }
+}
+
+void SceneMain::updatePlayer()
+{
+  if(player.currentHealth <= 0)
+  {
+    int status = OVER;
+    game.setStatus(status);
   }
 }
