@@ -10,7 +10,7 @@ struct Player
   int width = 0;
   int height = 0;
   float speed = 200;//每秒移动的像素值
-  int currentHealth = 3;
+  int currentHealth = 30;
 
   Uint32 coolDown = 500; //500ms
   Uint32 lastShootTime = 0;
@@ -50,5 +50,17 @@ struct ProjectileEnemy
   int width = 0;
   int height = 0;
   float speed = 400;
+};
+
+struct Explosion
+{
+  SDL_Texture *texture = nullptr;
+  SDL_FPoint position = {0, 0};
+  int width = 0;
+  int height = 0;
+  int currentFrame = 0;
+  int totalFrame = 0;
+  Uint32 startTime = 0;
+  int FPS = 16; //一秒播放几帧
 };
 #endif

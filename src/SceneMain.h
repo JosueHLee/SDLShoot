@@ -36,9 +36,13 @@ class SceneMain : public Scene
     void computeProjectileDirection(SDL_FPoint &direction, Enemy *&e);
     void updateProjectileEnemy(float deltaTime);
     void renderProjectileEnemy();
-    void destroyProjectileEnemy(Enemy *enemy);
+    void destroyEnemy(Enemy *enemy);
     //玩家状态检测
     void updatePlayer();
+    //爆炸效果
+    void generateExplosion(Enemy *enemy);
+    void updateExplosion();
+    void renderExplosion();
 
   private:
     Game &game;
@@ -58,5 +62,9 @@ class SceneMain : public Scene
 
     ProjectileEnemy projectileEnemyTemplate;
     std::list<ProjectileEnemy*>  projectilesEnemy;
+
+    Explosion explosionTemplate;
+    std::list<Explosion*> explosions;
+
 };
 #endif

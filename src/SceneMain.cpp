@@ -44,6 +44,17 @@ void SceneMain::init()
   frameRate.position.x = 0;
   frameRate.position.y = 0;
 
+  //加载爆炸效果
+  explosionTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/effect/explosion.png");
+  int wholeWidth = 0;
+  if(explosionTemplate.texture == nullptr)
+  {
+    std::cerr << "Load explosion_image failed" << std::endl;
+  }
+  SDL_QueryTexture(explosionTemplate.texture, NULL, NULL, &wholeWidth, &explosionTemplate.height);
+  explosionTemplate.width = explosionTemplate.height;
+  explosionTemplate.totalFrame = wholeWidth / explosionTemplate.height;
+
   //初始化玩家速度
   player.speed = 100;
   //不能在这里game = Game::getInstance(),因为引用必须在初始化时就赋值，这也是为什么构造函数参数列表能被赋值的原因
@@ -117,6 +128,7 @@ void SceneMain::update(float deltaTime)
   shootProjectileEnemy();
   updateProjectileEnemy(deltaTime);
   updatePlayer();
+  updateExplosion();
 }
 void SceneMain::render()
 {
@@ -145,6 +157,7 @@ void SceneMain::render()
   SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
   renderEnemy();
   renderProjectileEnemy();
+  renderExplosion();
 }
 void SceneMain::clean()
 {
@@ -170,6 +183,14 @@ void SceneMain::clean()
   if(enemyTemplate.texture != nullptr)
   {
     SDL_DestroyTexture(enemyTemplate.texture);
+  }
+  if(projectileEnemyTemplate.texture != nullptr)
+  {
+    SDL_DestroyTexture(projectileEnemyTemplate.texture);
+  }
+  if(explosionTemplate.texture != nullptr)
+  {
+    SDL_DestroyTexture(explosionTemplate.texture);
   }
   //为什么这里是引用
   for(auto &p : projectilesPlayer)
@@ -198,6 +219,15 @@ void SceneMain::clean()
     }
   }
   projectilesEnemy.clear();
+
+  for(auto &e : explosions)
+  {
+    if(e != nullptr)
+    {
+      delete e;
+    }
+  }
+  explosions.clear();
 }
 
 void SceneMain::keyboardControl(float deltaTime)
@@ -338,26 +368,26 @@ void SceneMain::updateProjectilePlayer(float deltaTime)
 }
 void SceneMain::renderProjectilePlayer()
 {
+  SDL_Rect projectilePlayerRect = {0, 0, 0, 0};
   for(auto &p : projectilesPlayer)
   {
-    SDL_Rect projectilePlayerRect = {
-      static_cast<int>(p->position.x), 
-      static_cast<int>(p->position.y), 
-      p->width,
-      p->height};
+      projectilePlayerRect.x = static_cast<int>(p->position.x);
+      projectilePlayerRect.y = static_cast<int>(p->position.y);
+      projectilePlayerRect.w = p->width;
+      projectilePlayerRect.h = p->height;
     SDL_RenderCopy(game.getRenderer(), p->texture, NULL, &projectilePlayerRect);
   }
 }
 
 void SceneMain::renderEnemy()
 {
+  SDL_Rect enemyRect = {0, 0, 0, 0};
   for(auto &e : enemies)
   {
-    SDL_Rect enemyRect = {
-      static_cast<int>(e->position.x), 
-      static_cast<int>(e->position.y), 
-      e->width, 
-      e->height};
+    enemyRect.x = static_cast<int>(e->position.x);
+    enemyRect.y = static_cast<int>(e->position.y);
+    enemyRect.w = e->width; 
+    enemyRect.h = e->height;
     SDL_RenderCopy(game.getRenderer(), e->texture, NULL, &enemyRect);
   }
 }
@@ -387,7 +417,7 @@ void SceneMain::updateEnemy(float deltaTime)
     }
     else if((*it)->currentHealth <= 0)
     {
-      destroyProjectileEnemy((*it));
+      destroyEnemy((*it));
       it = enemies.erase(it);
     }
     else
@@ -396,8 +426,9 @@ void SceneMain::updateEnemy(float deltaTime)
     }
   }
 }
-void SceneMain::destroyProjectileEnemy(Enemy *enemy)
+void SceneMain::destroyEnemy(Enemy *enemy)
 {
+  generateExplosion(enemy);
   delete enemy;
 }
 
@@ -471,14 +502,13 @@ void SceneMain::updateProjectileEnemy(float deltaTime)
 }
 void SceneMain::renderProjectileEnemy()
 {
+  SDL_Rect pr = {0, 0, 0, 0};
   for(auto &p : projectilesEnemy)
   {
-    SDL_Rect pr = {
-      static_cast<int>(p->position.x),
-      static_cast<int>(p->position.y),
-      p->width,
-      p->height
-    };
+    pr.x = static_cast<int>(p->position.x);
+    pr.y = static_cast<int>(p->position.y);
+    pr.w = p->width;
+    pr.h =  p->height;
     float angle = atan2(p->direction.x, p->direction.y) * (180 / M_PI);
     SDL_RenderCopyEx(game.getRenderer(), p->texture, NULL, &pr, -angle, NULL, SDL_FLIP_NONE);
   }
@@ -486,9 +516,78 @@ void SceneMain::renderProjectileEnemy()
 
 void SceneMain::updatePlayer()
 {
+  SDL_Rect playerRect = {
+    static_cast<int>(player.position.x),
+    static_cast<int>(player.position.y),
+    player.width,
+    player.height
+  };
+  SDL_Rect enemyRect = {0, 0, 0, 0};
+  //敌机与玩家碰撞检测
+  //为什么it不能用引用
+  for(auto it = enemies.begin(); it != enemies.end();)
+  {
+    enemyRect.x = (*it)->position.x;
+    enemyRect.y = (*it)->position.y;
+    enemyRect.w = (*it)->width;
+    enemyRect.h = (*it)->height;
+    if(SDL_HasIntersection(&enemyRect, &playerRect))
+    {
+      //碰到了敌机直接爆炸，玩家扣除相应血量
+      player.currentHealth -= (*it)->currentHealth;
+      destroyEnemy(*it);
+      it = enemies.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
   if(player.currentHealth <= 0)
   {
     int status = OVER;
     game.setStatus(status);
+  }
+}
+
+void SceneMain::generateExplosion(Enemy *enemy)
+{
+  Explosion *explosion = new Explosion(explosionTemplate);
+  //从中心爆炸
+  explosion->position.x = enemy->position.x + enemy->width / 2 - explosion->width / 2;
+  explosion->position.y = enemy->position.y + enemy->height / 2 - explosion->height / 2;
+  explosion->startTime = SDL_GetTicks();
+  explosions.push_back(explosion);
+}
+void SceneMain::updateExplosion()
+{
+  //更新当前帧索引
+  auto currentTime = SDL_GetTicks();
+  for(auto it = explosions.begin(); it != explosions.end();)
+  {
+    (*it)->currentFrame = (int)((currentTime - (*it)->startTime) / (1000 / (*it)->FPS));
+    if((*it)->currentFrame >= (*it)->totalFrame)
+    {
+      delete (*it);
+      it = explosions.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
+}
+void SceneMain::renderExplosion()
+{
+  SDL_Rect sRect = {0, 0, explosionTemplate.width, explosionTemplate.height};
+  SDL_Rect dRect = {0, 0, 0, 0};
+  for(auto &e : explosions)
+  {
+    sRect.x = e->currentFrame * e->width;
+    dRect.x = e->position.x;
+    dRect.y = e->position.y;
+    dRect.w = e->width;
+    dRect.h = e->height;
+    SDL_RenderCopy(game.getRenderer(), e->texture, &sRect, &dRect);
   }
 }
