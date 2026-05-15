@@ -5,6 +5,7 @@
 #include <sstream>
 #include <iomanip>
 #include "Game.h"
+#include <random>
 
 SceneMain::SceneMain(): game(Game::getInsatnce())
 {
@@ -16,6 +17,11 @@ SceneMain::~SceneMain()
 }
 void SceneMain::init()
 {
+  //初始化随机数生成器
+  std::random_device rd;
+  gen = std::mt19937(rd());
+  dis = std::uniform_real_distribution<float>(0.0f, 1.0f); //[0, 1]均匀分布
+
   //加载背景图片
   background.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/bg.png");
   if(background.texture == nullptr)
@@ -55,7 +61,7 @@ void SceneMain::init()
     (float)game.getWindowHeight()- (float)player.height};
   // SDL_SetTextureColorMod(player.texture, 255, 0, 0);
 
-  //加载子弹
+  //加载子弹模板
   projectilePlayerTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/laser-1.png");
   if(projectilePlayerTemplate.texture == nullptr)
   {
@@ -64,19 +70,52 @@ void SceneMain::init()
   SDL_QueryTexture(projectilePlayerTemplate.texture, NULL, NULL, &projectilePlayerTemplate.width, &projectilePlayerTemplate.height);
   projectilePlayerTemplate.width /= 4;
   projectilePlayerTemplate.height /= 4;
+
+  //加载敌机模板
+  enemyTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/insect-2.png");
+  if(enemyTemplate.texture == nullptr)
+  {
+    std::cerr << "Load enemy_image failed" << std::endl;
+  }
+  SDL_QueryTexture(enemyTemplate.texture, NULL, NULL, &enemyTemplate.width, &enemyTemplate.height);
+  enemyTemplate.width /= 4;
+  enemyTemplate.height /= 4;
+
+  //加载敌机子弹模板
+  projectileEnemyTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/laser-2.png");
+  if(projectileEnemyTemplate.texture == nullptr)
+  {
+    std::cerr << "Load enemy_bullet_image failed" << std::endl;
+  }
+  SDL_QueryTexture(projectileEnemyTemplate.texture, NULL, NULL, &projectileEnemyTemplate.width, &projectileEnemyTemplate.height);
+  projectileEnemyTemplate.width /= 4;
+  projectileEnemyTemplate.height /= 4;
 }
 void SceneMain::handleEvent(SDL_Event *event)
 {
   switch(event->type)
   {
-
+    case SDL_KEYDOWN:
+      if(event->key.keysym.scancode == SDL_SCANCODE_SPACE)
+      {
+        game.setStatus(!game.getStatus());
+      }
+      break;
   }
 }
 void SceneMain::update(float deltaTime)
 {
+  if(!game.getStatus())
+  {
+    return;
+  }
+  generateEnemy();
   frameRateCompute(deltaTime);
   keyboardControl(deltaTime);
   updateProjectilePlayer(deltaTime);
+  updateEnemy(deltaTime);
+  shootProjectileEnemy();
+  updateProjectileEnemy(deltaTime);
 }
 void SceneMain::render()
 {
@@ -103,6 +142,8 @@ void SceneMain::render()
   SDL_RenderCopy(game.getRenderer(), frameRate.textTexture, NULL, &frameRateRect);
   renderProjectilePlayer();
   SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
+  renderEnemy();
+  renderProjectileEnemy();
 }
 void SceneMain::clean()
 {
@@ -121,6 +162,14 @@ void SceneMain::clean()
   {
     SDL_DestroyTexture(player.texture);
   }
+  if(projectilePlayerTemplate.texture != nullptr)
+  {
+    SDL_DestroyTexture(projectilePlayerTemplate.texture);
+  }
+  if(enemyTemplate.texture != nullptr)
+  {
+    SDL_DestroyTexture(enemyTemplate.texture);
+  }
   //为什么这里是引用
   for(auto &p : projectilesPlayer)
   {
@@ -130,6 +179,24 @@ void SceneMain::clean()
     }
   }
   projectilesPlayer.clear();
+
+  for(auto &e : enemies)
+  {
+    if(e != nullptr)
+    {
+      delete e;
+    }
+  }
+  enemies.clear();
+
+  for(auto &p : projectilesEnemy)
+  {
+    if(p != nullptr)
+    {
+      delete p;
+    }
+  }
+  projectilesEnemy.clear();
 }
 
 void SceneMain::keyboardControl(float deltaTime)
@@ -185,9 +252,9 @@ void SceneMain::keyboardControl(float deltaTime)
     {
       player.lastShootTime = currentShootTime;
       //新创建一个子弹加入列表
-      ProjectilePlayer* p = new ProjectilePlayer();
+      ProjectilePlayer* p = new ProjectilePlayer(projectilePlayerTemplate);
       p->position = {
-        player.position.x + (float)player.width / 2 - (float)projectilePlayerTemplate.width / 2,
+        player.position.x + (float)player.width / 2 - (float)p->width / 2,
         player.position.y};
       projectilesPlayer.push_back(p);
     }
@@ -214,11 +281,10 @@ void SceneMain::frameRateCompute(float deltaTime)
 }
 void SceneMain::updateProjectilePlayer(float deltaTime)
 {
-  int margin = 32;
   for(auto it = projectilesPlayer.begin(); it != projectilesPlayer.end();)
   {
     (*it)->position.y -= (*it)->speed * deltaTime;
-    if((*it)->position.y  + margin < 0)
+    if((*it)->position.y  + game.getMargin() < 0)
     {
       delete (*it);
       it = projectilesPlayer.erase(it);
@@ -234,10 +300,113 @@ void SceneMain::renderProjectilePlayer()
   for(auto &p : projectilesPlayer)
   {
     SDL_Rect projectilePlayerRect = {
-    static_cast<int>(p->position.x), 
-    static_cast<int>(p->position.y), 
-    projectilePlayerTemplate.width,
-    projectilePlayerTemplate.height};
-    SDL_RenderCopy(game.getRenderer(), projectilePlayerTemplate.texture, NULL, &projectilePlayerRect);
+      static_cast<int>(p->position.x), 
+      static_cast<int>(p->position.y), 
+      p->width,
+      p->height};
+    SDL_RenderCopy(game.getRenderer(), p->texture, NULL, &projectilePlayerRect);
+  }
+}
+void SceneMain::renderEnemy()
+{
+  for(auto &e : enemies)
+  {
+    SDL_Rect enemyRect = {
+      static_cast<int>(e->position.x), 
+      static_cast<int>(e->position.y), 
+      e->width, 
+      e->height};
+    SDL_RenderCopy(game.getRenderer(), e->texture, NULL, &enemyRect);
+  }
+}
+void SceneMain::generateEnemy()
+{
+  if(dis(gen) > 1 / (float)(game.getFPS()))
+  {
+    return;
+  }
+  //直接用这个方法初始化
+  Enemy *enemy = new Enemy(enemyTemplate);
+  enemy->position.x = dis(gen) * (game.getWindowWidth() - enemy->width);
+  enemy->position.y = - enemy->height;
+  enemy->speed = dis(gen) * enemy->fluctuation + enemy->speed;
+
+  enemies.push_back(enemy);
+}
+void SceneMain::updateEnemy(float deltaTime)
+{
+  for(auto it = enemies.begin(); it != enemies.end();)
+  {
+    (*it)->position.y += (*it)->speed * deltaTime;
+    if((*it)->position.y > game.getWindowHeight() + game.getMargin())
+    {
+      delete (*it);
+      it = enemies.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
+}
+void SceneMain::computeProjectileDirection(SDL_FPoint &direction, Enemy *&e)
+{
+  int x = (player.position.x + player.width / 2) - (e->position.x + e->width / 2);;
+  int y = (player.position.y + player.height / 2) - (e->position.y + e->height / 2);
+  float length = sqrt(x * x + y * y);
+  direction.x = x / length;
+  direction.y = y / length;
+}
+void SceneMain::shootProjectileEnemy()
+{
+  auto currentTime = SDL_GetTicks();
+  for(auto &e : enemies)
+  {
+    if(currentTime - e->lastShootTime > e->coolDown && e->position.y < player.position.y)
+    {
+      e->lastShootTime = currentTime;
+      ProjectileEnemy * pe = new ProjectileEnemy(projectileEnemyTemplate);
+      pe->position.x = e->position.x + (float)e->width / 2 - (float)pe->width / 2;
+      pe->position.y = e->position.y + e->height - pe->height / 2; //本来不应该减去子弹的高度，但子弹的素材有太多冗余空白
+      computeProjectileDirection(pe->direction, e);
+      projectilesEnemy.push_back(pe);
+    }
+  }
+}
+void SceneMain::updateProjectileEnemy(float deltaTime)
+{
+  for(auto it = projectilesEnemy.begin(); it != projectilesEnemy.end();)
+  {
+    (*it) -> position.x += (*it)->speed * deltaTime * (*it)->direction.x;
+    (*it) -> position.y += (*it)->speed * deltaTime * (*it)->direction.y;
+    if(
+      (*it)->position.x > game.getWindowWidth() + game.getMargin() ||
+      (*it)->position.x < -game.getMargin() ||
+      (*it)->position.y > game.getWindowHeight() ||
+      (*it)->position.y < - game.getMargin()
+    )
+    //不用margin,用自己的width和height会不会更好？
+    {
+      delete (*it);
+      it = projectilesEnemy.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
+}
+void SceneMain::renderProjectileEnemy()
+{
+  for(auto &p : projectilesEnemy)
+  {
+    SDL_Rect pr = {
+      static_cast<int>(p->position.x),
+      static_cast<int>(p->position.y),
+      p->width,
+      p->height
+    };
+    float angle = atan2(p->direction.x, p->direction.y) * (180 / M_PI);
+    SDL_RenderCopyEx(game.getRenderer(), p->texture, NULL, &pr, -angle, NULL, SDL_FLIP_NONE);
   }
 }

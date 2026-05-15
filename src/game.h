@@ -38,6 +38,9 @@ class Game
     int getWindowWidth(){return windowWidth;}
     int getWindowHeight(){return windowHeight;}
     int getFPS(){return FPS;}
+    int getMargin(){return margin;}
+    bool getStatus(){return isPause;}
+    void setStatus(bool status){isPause = status;}
 
   private:
     Game();
@@ -55,11 +58,14 @@ class Game
 
     int windowWidth = 800;
     int windowHeight = 600;
+    //屏幕边缘
+    int margin = 32;
     int windowX = 100;
     int windowY = 100;
     int FPS = 120;
     int frameTime = 1000 / FPS;//每一帧持续的时间
     float deltaTime;//实际经过的时间
+    bool isPause = true;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };
