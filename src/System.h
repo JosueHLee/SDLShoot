@@ -3,13 +3,16 @@
 
 #include <SDL_image.h>
 #include <SDL_ttf.h>
+#include <string>
 //定义背景图片
 struct Background
 {
-  SDL_Texture *texture;
-  int width;
-  int height;
-  SDL_FPoint position;
+  SDL_Texture *texture = nullptr;
+  int width = 0;
+  int height = 0;
+  SDL_FPoint position = {0, 0};
+  int speed = 30;
+  float offset = 0;
 };
 struct FrameRate
 {

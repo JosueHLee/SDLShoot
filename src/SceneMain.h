@@ -6,6 +6,8 @@
 #include "System.h"
 #include <list>
 #include <random>
+#include <map>
+#include <SDL_mixer.h>
 
 //此处解决循环依赖问题，详见前向声明
 class Game;
@@ -48,15 +50,23 @@ class SceneMain : public Scene
     void updateItem(float deltaTime);
     void getItem(Item *item);
     void renderItem();
+    //渲染背景
+    void updateBackground(float deltaTime);
+    void renderBackground();
 
   private:
     Game &game;
-    Background background;
+    Background nearStars;
+    Background farStars;
     FrameRate frameRate;
 
     //随机数
     std::mt19937 gen;
     std::uniform_real_distribution<float> dis;
+
+    //背景音乐和音效
+    Mix_Music *bgm;
+    std::map<std::string, Mix_Chunk*> sounds;
     
     Player player;
     ProjectilePlayer projectilePlayerTemplate;

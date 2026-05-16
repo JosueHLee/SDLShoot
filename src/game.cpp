@@ -22,11 +22,23 @@ void Game::init()
     std::cerr << "IMG_Init_Error: " << IMG_GetError() << std::endl;
     isRunning = false;
   }
-  // if(Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
-  // {
-  //   std::cerr << "MIX_Openaudio" << Mix_GetError() << std::endl;
-  //   isRunning = false;
-  // }
+  if(Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) != (MIX_INIT_MP3 | MIX_INIT_OGG))
+  {
+    std::cerr << "MIX_Init_Error: " << IMG_GetError() << std::endl;
+    isRunning = false;
+  }
+  if(Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+  {
+    std::cerr << "MIX_Openaudio" << Mix_GetError() << std::endl;
+    isRunning = false;
+  }
+  //设置音效数量
+  Mix_AllocateChannels(32);
+
+  //设置音乐和音效音量
+  Mix_VolumeMusic(MIX_MAX_VOLUME / 4);
+  Mix_Volume(-1, MIX_MAX_VOLUME / 8);
+
   if(TTF_Init() != 0)
   {
     std::cerr << "TTF_Init_Error: " << TTF_GetError() << std::endl;
@@ -114,10 +126,11 @@ void Game::clean()
   // SDL_DestroyTexture(texture);
   IMG_Quit();
   TTF_Quit();
+  Mix_CloseAudio();
+  Mix_Quit();
   SDL_DestroyRenderer(renderer);
   SDL_DestroyWindow(window);
   SDL_Quit();
-  
 }
 
 void Game::changeScene(Scene *scene)
