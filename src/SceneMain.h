@@ -43,6 +43,11 @@ class SceneMain : public Scene
     void generateExplosion(Enemy *enemy);
     void updateExplosion();
     void renderExplosion();
+    //物品生成
+    void generateItem(Enemy *enemy);
+    void updateItem(float deltaTime);
+    void getItem(Item *item);
+    void renderItem();
 
   private:
     Game &game;
@@ -65,6 +70,9 @@ class SceneMain : public Scene
 
     Explosion explosionTemplate;
     std::list<Explosion*> explosions;
+
+    Item itemTemplate;
+    std::list<Item*> items;
 
 };
 #endif

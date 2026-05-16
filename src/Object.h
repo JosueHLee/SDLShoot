@@ -11,6 +11,7 @@ struct Player
   int height = 0;
   float speed = 200;//每秒移动的像素值
   int currentHealth = 30;
+  int maxHealth = 30;
 
   Uint32 coolDown = 500; //500ms
   Uint32 lastShootTime = 0;
@@ -32,11 +33,11 @@ struct Enemy
   SDL_FPoint position = {0, 0};
   int width = 0;
   int height = 0;
-  float speed = 200; //每秒移动的像素值
+  float speed = 150; //每秒移动的像素值
   float fluctuation = 50; //速度波动
   int currentHealth = 2;
 
-  Uint32 coolDown = 1000; //1000ms
+  Uint32 coolDown = 2000; //1000ms
   Uint32 lastShootTime = 0;
 };
 
@@ -49,7 +50,7 @@ struct ProjectileEnemy
 
   int width = 0;
   int height = 0;
-  float speed = 400;
+  float speed = 300;
 };
 
 struct Explosion
@@ -62,5 +63,23 @@ struct Explosion
   int totalFrame = 0;
   Uint32 startTime = 0;
   int FPS = 16; //一秒播放几帧
+};
+
+enum class ItemType
+{
+  LIFE,
+  SHIELD,
+  TIME
+};
+struct Item
+{
+  SDL_Texture *texture = nullptr;
+  SDL_FPoint position = {0, 0};
+  SDL_FPoint direction = {0, 0}; // 归一化方向
+  int width = 0;
+  int height = 0;
+  int bounceCount = 3;
+  int speed = 100;
+  ItemType type = ItemType::LIFE;
 };
 #endif

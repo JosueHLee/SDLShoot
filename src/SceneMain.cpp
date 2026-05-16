@@ -46,17 +46,14 @@ void SceneMain::init()
 
   //加载爆炸效果
   explosionTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/effect/explosion.png");
-  int wholeWidth = 0;
   if(explosionTemplate.texture == nullptr)
   {
     std::cerr << "Load explosion_image failed" << std::endl;
   }
-  SDL_QueryTexture(explosionTemplate.texture, NULL, NULL, &wholeWidth, &explosionTemplate.height);
+  SDL_QueryTexture(explosionTemplate.texture, NULL, NULL, &explosionTemplate.width, &explosionTemplate.height);
+  explosionTemplate.totalFrame = explosionTemplate.width / explosionTemplate.height;
   explosionTemplate.width = explosionTemplate.height;
-  explosionTemplate.totalFrame = wholeWidth / explosionTemplate.height;
 
-  //初始化玩家速度
-  player.speed = 100;
   //不能在这里game = Game::getInstance(),因为引用必须在初始化时就赋值，这也是为什么构造函数参数列表能被赋值的原因
   player.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/SpaceShip.png");
   if(player.texture == nullptr)
@@ -101,6 +98,16 @@ void SceneMain::init()
   SDL_QueryTexture(projectileEnemyTemplate.texture, NULL, NULL, &projectileEnemyTemplate.width, &projectileEnemyTemplate.height);
   projectileEnemyTemplate.width /= 4;
   projectileEnemyTemplate.height /= 4;
+
+  //加载物品模板
+  itemTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/bonus_life.png");
+  if(itemTemplate.texture == nullptr)
+  {
+    std::cerr << "Load item_image failed" << std::endl;
+  }
+  SDL_QueryTexture(itemTemplate.texture, NULL, NULL, &itemTemplate.width, &itemTemplate.height);
+  itemTemplate.width /= 4;
+  itemTemplate.height /= 4;
 }
 void SceneMain::handleEvent(SDL_Event *event)
 {
@@ -129,6 +136,7 @@ void SceneMain::update(float deltaTime)
   updateProjectileEnemy(deltaTime);
   updatePlayer();
   updateExplosion();
+  updateItem(deltaTime);
 }
 void SceneMain::render()
 {
@@ -158,6 +166,7 @@ void SceneMain::render()
   renderEnemy();
   renderProjectileEnemy();
   renderExplosion();
+  renderItem();
 }
 void SceneMain::clean()
 {
@@ -191,6 +200,10 @@ void SceneMain::clean()
   if(explosionTemplate.texture != nullptr)
   {
     SDL_DestroyTexture(explosionTemplate.texture);
+  }
+  if(itemTemplate.texture != nullptr)
+  {
+    SDL_DestroyTexture(itemTemplate.texture);
   }
   //为什么这里是引用
   for(auto &p : projectilesPlayer)
@@ -228,6 +241,15 @@ void SceneMain::clean()
     }
   }
   explosions.clear();
+
+  for(auto &i : items)
+  {
+    if(i != nullptr)
+    {
+      delete i;
+    }
+  }
+  items.clear();
 }
 
 void SceneMain::keyboardControl(float deltaTime)
@@ -236,11 +258,11 @@ void SceneMain::keyboardControl(float deltaTime)
   //移动判定
   if(keyboardState[SDL_SCANCODE_LSHIFT])
   {
-    player.speed = 200;
+    player.speed = 400;
   }
   else
   {
-    player.speed = 100;
+    player.speed = 200;
   }
   if(keyboardState[SDL_SCANCODE_A])
   {
@@ -393,7 +415,7 @@ void SceneMain::renderEnemy()
 }
 void SceneMain::generateEnemy()
 {
-  if(dis(gen) > 1 / (float)(game.getFPS()))
+  if(dis(gen) > 1 / (float)(game.getFPS() * 2))
   {
     return;
   }
@@ -429,6 +451,7 @@ void SceneMain::updateEnemy(float deltaTime)
 void SceneMain::destroyEnemy(Enemy *enemy)
 {
   generateExplosion(enemy);
+  generateItem(enemy);
   delete enemy;
 }
 
@@ -534,9 +557,28 @@ void SceneMain::updatePlayer()
     if(SDL_HasIntersection(&enemyRect, &playerRect))
     {
       //碰到了敌机直接爆炸，玩家扣除相应血量
-      player.currentHealth -= (*it)->currentHealth;
+      player.currentHealth -= 1;
       destroyEnemy(*it);
       it = enemies.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
+  //物品与玩家碰撞检测
+  SDL_Rect itemRect = {0, 0, 0, 0};
+  for(auto it = items.begin(); it != items.end();)
+  {
+    itemRect.x = (*it)->position.x;
+    itemRect.y = (*it)->position.y;
+    itemRect.w = (*it)->width;
+    itemRect.h = (*it)->height;
+    if(SDL_HasIntersection(&itemRect, &playerRect))
+    {
+      getItem(*it);
+      delete *it;
+      it = items.erase(it);
     }
     else
     {
@@ -589,5 +631,101 @@ void SceneMain::renderExplosion()
     dRect.w = e->width;
     dRect.h = e->height;
     SDL_RenderCopy(game.getRenderer(), e->texture, &sRect, &dRect);
+  }
+}
+
+void SceneMain::generateItem(Enemy *enemy)
+{
+  //十分之一的概率掉落物品
+  // if(dis(gen) > 1 / 10)
+  // {
+  //   return;
+  // }
+  Item *item = new Item(itemTemplate);
+  item->position.x = enemy->position.x + enemy->width / 2 - item->width / 2;
+  item->position.y = enemy->position.y + enemy->height / 2 - item->height / 2;
+  //随机生成一个方向
+  item->direction.x = dis(gen);
+  item->direction.y = 1 - item->direction.x;
+  items.push_back(item);
+}
+void SceneMain::updateItem(float deltaTime)
+{
+  for(auto it = items.begin(); it != items.end();)
+  {
+    (*it)->position.x += (*it)->speed * (*it)->direction.x * deltaTime;
+    (*it)->position.y += (*it)->speed * (*it)->direction.y * deltaTime;
+    //反弹检测
+    if((*it)->bounceCount > 0)
+    {
+      if((*it)->position.x < 0)
+      {
+        //如果还有反弹次数，就反弹，否则继续走，直至超出屏幕被删除
+        (*it)->bounceCount--;
+        (*it)->direction.x *= -1;
+        (*it)->position.x *= -1;
+        it++;
+      }
+      else if((*it)->position.x > game.getWindowWidth() - (*it)->width)
+      {
+        (*it)->bounceCount--;
+        (*it)->direction.x *= -1;
+        (*it)->position.x = game.getWindowWidth() - ((*it)->position.x + (*it)->width - game.getWindowWidth()) - (*it)->width;
+        it++;
+      }
+      else if((*it)->position.y < 0)
+      {
+        (*it)->bounceCount--;
+        (*it)->direction.y *= -1;
+        (*it)->position.y *= -1;
+      }
+      else if((*it)->position.y > game.getWindowHeight() - (*it)->height)
+      {
+        (*it)->bounceCount--;
+        (*it)->direction.y *= -1;
+        (*it)->position.y = game.getWindowHeight() - ((*it)->position.y + (*it)->height - game.getWindowHeight()) - (*it)->height;
+      }
+    }
+    //边界检测
+    if(
+      (*it)->position.x < -(*it)->width ||
+      (*it)->position.x > game.getWindowWidth() + game.getMargin() ||
+      (*it)->position.y < -(*it)->height ||
+      (*it)->position.y > game.getWindowHeight() + game.getMargin()
+    )
+    {
+      delete *it;
+      it = items.erase(it);
+    }
+    else
+    {
+      it++;
+    }
+  }
+}
+void SceneMain::renderItem()
+{
+  SDL_Rect itemRect = {0, 0, 0, 0};
+  for(auto &i : items)
+  {
+    itemRect.x = static_cast<int>(i->position.x);
+    itemRect.y = static_cast<int>(i->position.y);
+    itemRect.w = i->width;
+    itemRect.h = i->height;
+    SDL_RenderCopy(game.getRenderer(), i->texture, NULL, &itemRect);
+  }
+}
+void SceneMain::getItem(Item *item)
+{
+  switch(item->type)
+  {
+    case ItemType::LIFE:
+      if(player.currentHealth < player.maxHealth)
+      {
+        player.currentHealth++;
+      }
+      break;
+    default:
+      break;
   }
 }
