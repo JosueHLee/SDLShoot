@@ -53,6 +53,7 @@ class SceneMain : public Scene
     //渲染背景
     void updateBackground(float deltaTime);
     void renderBackground();
+    void renderUiHealth();
 
   private:
     Game &game;
@@ -83,6 +84,8 @@ class SceneMain : public Scene
 
     Item itemTemplate;
     std::list<Item*> items;
+
+    UiHealth uiHealth;
 
 };
 #endif

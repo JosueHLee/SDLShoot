@@ -53,8 +53,6 @@ void SceneMain::init()
     std::cerr << "Open ttf_file failed" << std::endl;
   }
   frameRate.color = {255, 0, 0, 255};
-  frameRate.position.x = 0;
-  frameRate.position.y = 0;
 
   //加载爆炸效果
   explosionTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/effect/explosion.png");
@@ -130,6 +128,14 @@ void SceneMain::init()
   sounds["get_item"] = Mix_LoadWAV("assets/sound/eff5.wav");
   sounds["enemy_explode"] = Mix_LoadWAV("assets/sound/explosion1.wav");
   sounds["hit_player"] = Mix_LoadWAV("assets/sound/eff11.wav");
+
+  //初始化生命值UI
+  uiHealth.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/Health UI Black.png");
+  if(uiHealth.texture == nullptr)
+  {
+    std::cerr << "Load uihealth_image failed" << std::endl;
+  }
+  SDL_QueryTexture(uiHealth.texture, NULL, NULL, &uiHealth.width, &uiHealth.height);
 }
 void SceneMain::handleEvent(SDL_Event *event)
 {
@@ -184,6 +190,7 @@ void SceneMain::render()
   renderProjectileEnemy();
   renderExplosion();
   renderItem();
+  renderUiHealth();
 }
 void SceneMain::clean()
 {
@@ -230,6 +237,10 @@ void SceneMain::clean()
   {
     Mix_HaltMusic();
     Mix_FreeMusic(bgm);
+  }
+  if(uiHealth.texture != nullptr)
+  {
+    SDL_DestroyTexture(uiHealth.texture);
   }
   //为什么这里是引用
   for(auto &p : projectilesPlayer)
@@ -358,6 +369,8 @@ void SceneMain::frameRateCompute(float deltaTime)
   frameRate.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), frameRate.surface);
   frameRate.height = 16;
   frameRate.width = 23 * frameRate.height;
+  frameRate.position.x = game.getWindowWidth() - frameRate.width;
+  frameRate.position.y = 0;
 }
 
 void SceneMain::shootProjectilePlayer()
@@ -680,11 +693,11 @@ void SceneMain::renderExplosion()
 
 void SceneMain::generateItem(Enemy *enemy)
 {
-  //十分之一的概率掉落物品
-  // if(dis(gen) > 1 / 10)
-  // {
-  //   return;
-  // }
+  // 十分之一的概率掉落物品
+  if(dis(gen) > 1 / 5)
+  {
+    return;
+  }
   Item *item = new Item(itemTemplate);
   item->position.x = enemy->position.x + enemy->width / 2 - item->width / 2;
   item->position.y = enemy->position.y + enemy->height / 2 - item->height / 2;
@@ -803,5 +816,21 @@ void SceneMain::updateBackground(float deltaTime)
   if(nearStars.offset >= 0)
   {
     nearStars.offset -= nearStars.height;
+  }
+}
+void SceneMain::renderUiHealth()
+{
+  SDL_Rect uiHealthRect = {0, 0, 0, 0};
+  SDL_SetTextureColorMod(uiHealth.texture, 100, 100, 100);
+  for(int i = 0; i < player.maxHealth; i++)
+  {
+    uiHealthRect = {i * uiHealth.width, 0, uiHealth.width, uiHealth.height};
+    SDL_RenderCopy(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
+  }
+  SDL_SetTextureColorMod(uiHealth.texture, 255, 255, 255);
+  for(int i = 0; i < player.currentHealth; i++)
+  {
+    uiHealthRect = {i * uiHealth.width, 0, uiHealth.width, uiHealth.height};
+    SDL_RenderCopy(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
   }
 }
