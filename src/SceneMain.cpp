@@ -6,6 +6,7 @@
 #include <iomanip>
 #include "Game.h"
 #include <random>
+#include <string>
 
 SceneMain::SceneMain(): game(Game::getInsatnce())
 {
@@ -45,14 +46,17 @@ void SceneMain::init()
   farStars.speed = 15;
   farStars.offset = -farStars.height;
 
-  //显示游戏帧率
-  // SDL_Rect dstrect = {200, 200, 200, 200};
-  frameRate.font = TTF_OpenFont("assets/font/VonwaonBitmap-16px.ttf", 16);
-  if(frameRate.font == nullptr)
+  font1 = TTF_OpenFont("assets/font/VonwaonBitmap-12px.ttf", 24);
+  if(font1 == nullptr)
   {
     std::cerr << "Open ttf_file failed" << std::endl;
   }
-  frameRate.color = {255, 0, 0, 255};
+  //显示游戏帧率
+  frameRate.font = font1;
+  frameRate.color = {0, 255, 0, 255};
+  //显示分数牌
+  scoreCard.font = font1;
+  scoreCard.color = {255, 255, 255, 255};
 
   //加载爆炸效果
   explosionTemplate.texture = IMG_LoadTexture(game.getRenderer(), "assets/effect/explosion.png");
@@ -157,6 +161,7 @@ void SceneMain::update(float deltaTime)
   }
   generateEnemy();
   frameRateCompute(deltaTime);
+  computeScoreCard();
   keyboardControl(deltaTime);
   updateProjectilePlayer(deltaTime);
   updateEnemy(deltaTime);
@@ -170,12 +175,6 @@ void SceneMain::update(float deltaTime)
 void SceneMain::render()
 {
   //用这个强转不会报错
-  SDL_Rect frameRateRect = {
-    static_cast<int>(frameRate.position.x), 
-    static_cast<int>(frameRate.position.y),
-    frameRate.width,
-    frameRate.height
-  };
   SDL_Rect playerRect = {
     static_cast<int>(player.position.x), 
     static_cast<int>(player.position.y), 
@@ -183,22 +182,19 @@ void SceneMain::render()
     player.height};
   
   renderBackground();
-  SDL_RenderCopy(game.getRenderer(), frameRate.textTexture, NULL, &frameRateRect);
   renderProjectilePlayer();
   SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
   renderEnemy();
   renderProjectileEnemy();
   renderExplosion();
   renderItem();
-  renderUiHealth();
+  renderUI();
 }
 void SceneMain::clean()
 {
   //是否需要根据各个部分是否为空来清除？
-  if(frameRate.textTexture != nullptr)
+  if(frameRate.font != nullptr)
   {
-    SDL_FreeSurface(frameRate.surface);
-    SDL_DestroyTexture(frameRate.textTexture);
     TTF_CloseFont(frameRate.font);
   }
   if(nearStars.texture != nullptr)
@@ -363,14 +359,14 @@ void SceneMain::frameRateCompute(float deltaTime)
 
   oss << std::fixed << std::setprecision(4) << deltaTime;
   std::string deltaTimeStr = oss.str();
-  const char* fpsInfo = ("FPS: " +  FPSstr + 
-    " delta: " + deltaTimeStr).c_str();
-  frameRate.surface = TTF_RenderUTF8_Blended(frameRate.font, fpsInfo, frameRate.color);
+  std::string fpsInfo = "FPS: " +  FPSstr;
+  //第三方库返回指针，必须自己清除
+  frameRate.surface = TTF_RenderUTF8_Blended(frameRate.font, fpsInfo.c_str(), frameRate.color);
   frameRate.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), frameRate.surface);
-  frameRate.height = 16;
-  frameRate.width = 23 * frameRate.height;
+  frameRate.height = 12;
+  frameRate.width = fpsInfo.length() * frameRate.height;
   frameRate.position.x = game.getWindowWidth() - frameRate.width;
-  frameRate.position.y = 0;
+  frameRate.position.y = game.getWindowHeight() - frameRate.height;
 }
 
 void SceneMain::shootProjectilePlayer()
@@ -501,7 +497,7 @@ void SceneMain::updateEnemy(float deltaTime)
 }
 void SceneMain::destroyEnemy(Enemy *enemy)
 {
-  
+  score += 10;
   generateExplosion(enemy);
   generateItem(enemy);
   delete enemy;
@@ -694,7 +690,7 @@ void SceneMain::renderExplosion()
 void SceneMain::generateItem(Enemy *enemy)
 {
   // 十分之一的概率掉落物品
-  if(dis(gen) > 1 / 5)
+  if(dis(gen) > 1 / 2.0f)
   {
     return;
   }
@@ -772,6 +768,7 @@ void SceneMain::renderItem()
 }
 void SceneMain::getItem(Item *item)
 {
+  score += 5;
   switch(item->type)
   {
     case ItemType::LIFE:
@@ -833,4 +830,45 @@ void SceneMain::renderUiHealth()
     uiHealthRect = {i * uiHealth.width, 0, uiHealth.width, uiHealth.height};
     SDL_RenderCopy(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
   }
+}
+void SceneMain::renderUI()
+{
+  renderUiHealth();
+  renderFrameRate();
+  renderScoreCard();
+}
+void SceneMain::renderFrameRate()
+{
+  SDL_Rect frameRateRect = {
+    static_cast<int>(frameRate.position.x), 
+    static_cast<int>(frameRate.position.y),
+    frameRate.width,
+    frameRate.height
+  };
+  SDL_RenderCopy(game.getRenderer(), frameRate.textTexture, NULL, &frameRateRect);
+  SDL_FreeSurface(frameRate.surface);
+  SDL_DestroyTexture(frameRate.textTexture);
+}
+void SceneMain::renderScoreCard()
+{
+  SDL_Rect scoreCardRect = {
+    static_cast<int>(scoreCard.position.x), 
+    static_cast<int>(scoreCard.position.y),
+    scoreCard.width,
+    scoreCard.height
+  };
+  SDL_RenderCopy(game.getRenderer(), scoreCard.textTexture, NULL, &scoreCardRect);
+  SDL_FreeSurface(scoreCard.surface);
+  SDL_DestroyTexture(scoreCard.textTexture);
+}
+void SceneMain::computeScoreCard()
+{
+  std::string scoreInfo = "Score: " +  std::to_string(score);
+  //第三方库返回指针，必须自己清除
+  scoreCard.surface = TTF_RenderUTF8_Solid(scoreCard.font, scoreInfo.c_str(), scoreCard.color);
+  scoreCard.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), scoreCard.surface);
+  scoreCard.height = 12;
+  scoreCard.width = scoreInfo.length() * scoreCard.height;
+  scoreCard.position.x = game.getWindowWidth() - scoreCard.width;
+  scoreCard.position.y = 0;
 }

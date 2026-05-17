@@ -197,8 +197,8 @@ CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.obj: \
  D:/Library/SDL2/include/SDL_version.h \
  D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
  D:\Game\SDLShooter\src\SceneMain.h D:\Game\SDLShooter\src\Object.h \
+ D:/Library/SDL2/include/SDL_ttf.h D:/Library/SDL2/include/SDL.h \
  D:\Game\SDLShooter\src\System.h D:/Library/SDL2/include/SDL_image.h \
- D:/Library/SDL2/include/SDL.h D:/Library/SDL2/include/SDL_ttf.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stringfwd.h \

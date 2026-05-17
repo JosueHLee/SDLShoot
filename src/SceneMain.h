@@ -24,7 +24,7 @@ class SceneMain : public Scene
     void clean() override;
     
     void keyboardControl(float deltaTime);
-    void frameRateCompute(float deltaTime);
+    
     //发射子弹应该是玩家的方法？考虑到只有一个场景，用该场景来调用也可以
     void shootProjectilePlayer();
     void updateProjectilePlayer(float deltaTime);
@@ -53,13 +53,25 @@ class SceneMain : public Scene
     //渲染背景
     void updateBackground(float deltaTime);
     void renderBackground();
+    //处理UI
+    void renderUI();
     void renderUiHealth();
+    //处理帧率
+    void renderFrameRate();
+    void frameRateCompute(float deltaTime);
+    //处理分数
+    void computeScoreCard();
+    void renderScoreCard();
 
   private:
     Game &game;
     Background nearStars;
     Background farStars;
+    TTF_Font *font1;
     FrameRate frameRate;
+    ScoreCard scoreCard;
+    int score = 0;
+    
 
     //随机数
     std::mt19937 gen;

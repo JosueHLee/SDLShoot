@@ -195,4 +195,5 @@ CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj: \
  D:/Library/SDL2/include/SDL_render.h D:/Library/SDL2/include/SDL_shape.h \
  D:/Library/SDL2/include/SDL_system.h D:/Library/SDL2/include/SDL_timer.h \
  D:/Library/SDL2/include/SDL_version.h \
- D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h
+ D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
+ D:/Library/SDL2/include/SDL_ttf.h D:/Library/SDL2/include/SDL.h

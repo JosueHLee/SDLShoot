@@ -2,6 +2,7 @@
 #define OBJECT_H
 
 #include <SDL.h>
+#include <SDL_ttf.h>
 
 struct Player
 {
@@ -85,6 +86,16 @@ struct Item
 struct UiHealth
 {
   SDL_Texture *texture = nullptr;
+  SDL_FPoint position = {0, 0};
+  int width = 0;
+  int height = 0;
+};
+struct ScoreCard
+{
+  TTF_Font *font = nullptr;
+  SDL_Surface *surface = nullptr;
+  SDL_Texture *textTexture = nullptr;
+  SDL_Color color;
   SDL_FPoint position = {0, 0};
   int width = 0;
   int height = 0;

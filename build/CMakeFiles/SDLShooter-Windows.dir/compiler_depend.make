@@ -419,6 +419,7 @@ CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj: D:/Game/SDLShooter/src/Obj
   D:/Library/SDL2/include/SDL_thread.h \
   D:/Library/SDL2/include/SDL_timer.h \
   D:/Library/SDL2/include/SDL_touch.h \
+  D:/Library/SDL2/include/SDL_ttf.h \
   D:/Library/SDL2/include/SDL_version.h \
   D:/Library/SDL2/include/SDL_video.h \
   D:/Library/SDL2/include/begin_code.h \
