@@ -146,13 +146,45 @@ CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.s"
 	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Game\SDLShooter\src\System.cpp -o CMakeFiles\SDLShooter-Windows.dir\src\System.cpp.s
 
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/flags.make
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj: D:/Game/SDLShooter/src/Scene.cpp
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Game\SDLShooter\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj -MF CMakeFiles\SDLShooter-Windows.dir\src\Scene.cpp.obj.d -o CMakeFiles\SDLShooter-Windows.dir\src\Scene.cpp.obj -c D:\Game\SDLShooter\src\Scene.cpp
+
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.i"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Game\SDLShooter\src\Scene.cpp > CMakeFiles\SDLShooter-Windows.dir\src\Scene.cpp.i
+
+CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.s"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Game\SDLShooter\src\Scene.cpp -o CMakeFiles\SDLShooter-Windows.dir\src\Scene.cpp.s
+
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/flags.make
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: D:/Game/SDLShooter/src/SceneTitle.cpp
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: CMakeFiles/SDLShooter-Windows.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=D:\Game\SDLShooter\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj -MF CMakeFiles\SDLShooter-Windows.dir\src\SceneTitle.cpp.obj.d -o CMakeFiles\SDLShooter-Windows.dir\src\SceneTitle.cpp.obj -c D:\Game\SDLShooter\src\SceneTitle.cpp
+
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.i"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E D:\Game\SDLShooter\src\SceneTitle.cpp > CMakeFiles\SDLShooter-Windows.dir\src\SceneTitle.cpp.i
+
+CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.s"
+	D:\PathVariable\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S D:\Game\SDLShooter\src\SceneTitle.cpp -o CMakeFiles\SDLShooter-Windows.dir\src\SceneTitle.cpp.s
+
 # Object files for target SDLShooter-Windows
 SDLShooter__Windows_OBJECTS = \
 "CMakeFiles/SDLShooter-Windows.dir/src/main.cpp.obj" \
 "CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.obj" \
 "CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj" \
 "CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj" \
-"CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.obj"
+"CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.obj" \
+"CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj" \
+"CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj"
 
 # External object files for target SDLShooter-Windows
 SDLShooter__Windows_EXTERNAL_OBJECTS =
@@ -162,6 +194,8 @@ D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/System.cpp.obj
+D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj
+D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/build.make
 D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2main.lib
 D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2.lib
@@ -171,7 +205,7 @@ D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/linkLibs.rsp
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/objects1.rsp
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Game\SDLShooter\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable D:\Game\SDLShooter\SDLShooter-Windows.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=D:\Game\SDLShooter\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable D:\Game\SDLShooter\SDLShooter-Windows.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\SDLShooter-Windows.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

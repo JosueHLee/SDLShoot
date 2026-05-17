@@ -24,7 +24,7 @@ struct FrameRate
   int height;
   SDL_FPoint position;
 };
-enum Status
+enum class Status
 {
   EXEC,
   PAUSE,

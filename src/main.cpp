@@ -2,7 +2,7 @@
 int main(int argc, char *argv[])
 {
   //不用new会将对象存在栈上，不用delete
-  Game& game = Game::getInsatnce();
+  Game& game = Game::getInstance();
   game.init();
   game.run();
   return 0;

@@ -176,6 +176,30 @@ src/Object.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.s
 .PHONY : src/Object.cpp.s
 
+src/Scene.obj: src/Scene.cpp.obj
+.PHONY : src/Scene.obj
+
+# target to build an object file
+src/Scene.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj
+.PHONY : src/Scene.cpp.obj
+
+src/Scene.i: src/Scene.cpp.i
+.PHONY : src/Scene.i
+
+# target to preprocess a source file
+src/Scene.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.i
+.PHONY : src/Scene.cpp.i
+
+src/Scene.s: src/Scene.cpp.s
+.PHONY : src/Scene.s
+
+# target to generate assembly for a file
+src/Scene.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.s
+.PHONY : src/Scene.cpp.s
+
 src/SceneMain.obj: src/SceneMain.cpp.obj
 .PHONY : src/SceneMain.obj
 
@@ -199,6 +223,30 @@ src/SceneMain.s: src/SceneMain.cpp.s
 src/SceneMain.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.s
 .PHONY : src/SceneMain.cpp.s
+
+src/SceneTitle.obj: src/SceneTitle.cpp.obj
+.PHONY : src/SceneTitle.obj
+
+# target to build an object file
+src/SceneTitle.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj
+.PHONY : src/SceneTitle.cpp.obj
+
+src/SceneTitle.i: src/SceneTitle.cpp.i
+.PHONY : src/SceneTitle.i
+
+# target to preprocess a source file
+src/SceneTitle.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.i
+.PHONY : src/SceneTitle.cpp.i
+
+src/SceneTitle.s: src/SceneTitle.cpp.s
+.PHONY : src/SceneTitle.s
+
+# target to generate assembly for a file
+src/SceneTitle.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.s
+.PHONY : src/SceneTitle.cpp.s
 
 src/System.obj: src/System.cpp.obj
 .PHONY : src/System.obj
@@ -263,9 +311,15 @@ help:
 	@echo ... src/Object.obj
 	@echo ... src/Object.i
 	@echo ... src/Object.s
+	@echo ... src/Scene.obj
+	@echo ... src/Scene.i
+	@echo ... src/Scene.s
 	@echo ... src/SceneMain.obj
 	@echo ... src/SceneMain.i
 	@echo ... src/SceneMain.s
+	@echo ... src/SceneTitle.obj
+	@echo ... src/SceneTitle.i
+	@echo ... src/SceneTitle.s
 	@echo ... src/System.obj
 	@echo ... src/System.i
 	@echo ... src/System.s

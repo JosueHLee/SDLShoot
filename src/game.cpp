@@ -1,4 +1,6 @@
 #include "game.h"
+#include "SceneMain.h"
+#include "SceneTitle.h"
 Game::Game()
 {
 
@@ -47,37 +49,13 @@ void Game::init()
   window = SDL_CreateWindow(title, windowX, windowY, windowWidth, windowHeight, SDL_WINDOW_SHOWN);
   renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
   
-  currentScene = new SceneMain();
+  currentScene = new SceneTitle();
   currentScene->init();
-
-  // SDL_Texture *texture = IMG_LoadTexture(renderer, "assets/image/bg.png");
-  // Mix_Music *music = Mix_LoadMUS("assets/music/03_Racing_Through_Asteroids_Loop.ogg");
-  // if(music == nullptr)
-  // {
-  //   std::cerr << "Open music_file failed" << std::endl;
-  // }
-  // Mix_PlayMusic(music, -1);
-
-  // Mix_FreeMusic(music);
-  // Mix_CloseAudio();
-  // Mix_Quit();
-
-  // SDL_FreeSurface(surface);
-  // SDL_DestroyTexture(textTexture);
-  // TTF_CloseFont(font);
-  // TTF_Quit();
 }
 void Game::run()
 {
   while(isRunning)
   {
-    if(status == OVER)
-    {
-      SceneMain *new_scene = new SceneMain();
-      changeScene(new_scene);
-      std::cerr << "game over" << std::endl;
-      status = EXEC;
-    }
     auto frameStart = SDL_GetTicks();
     SDL_Event event;
     handleEvent(&event);

@@ -2,7 +2,7 @@
 #define GAME_H
 
 #include "Scene.h"
-#include "SceneMain.h"
+#include "System.h"
 #include <iostream>
 // #define SDL_MAIN_HANDLED
 #include <SDL.h>
@@ -18,7 +18,8 @@
 class Game
 {
   public:
-    static Game& getInsatnce()
+  //在java中的单例是自己包含一个自己的引用
+    static Game& getInstance()
     {
       //函数内的static会让变量分配在全局数据区，从而每次访问时都不会重新创建。
       static Game instance;
@@ -39,8 +40,9 @@ class Game
     int getWindowHeight(){return windowHeight;}
     int getFPS(){return FPS;}
     int getMargin(){return margin;}
-    int getStatus(){return status;}
-    void setStatus(int s_status){status = s_status;}
+    Status getStatus(){return status;}
+    void setStatus(Status s_status){status = s_status;}
+    const char* getTitle(){return title;}
 
   private:
     Game();
@@ -65,7 +67,7 @@ class Game
     int FPS = 120;
     int frameTime = 1000 / FPS;//每一帧持续的时间
     float deltaTime;//实际经过的时间
-    int status = EXEC;
+    Status status = Status::EXEC;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };

@@ -196,9 +196,9 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj: \
  D:/Library/SDL2/include/SDL_system.h D:/Library/SDL2/include/SDL_timer.h \
  D:/Library/SDL2/include/SDL_version.h \
  D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
- D:\Game\SDLShooter\src\Object.h D:/Library/SDL2/include/SDL_ttf.h \
- D:/Library/SDL2/include/SDL.h D:\Game\SDLShooter\src\System.h \
- D:/Library/SDL2/include/SDL_image.h \
+ D:/Library/SDL2/include/SDL_mixer.h D:\Game\SDLShooter\src\Object.h \
+ D:/Library/SDL2/include/SDL_ttf.h D:/Library/SDL2/include/SDL.h \
+ D:\Game\SDLShooter\src\System.h D:/Library/SDL2/include/SDL_image.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stringfwd.h \
@@ -315,7 +315,6 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_map.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_multimap.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/erase_if.h \
- D:/Library/SDL2/include/SDL_mixer.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/format \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iostream \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ostream \
@@ -368,4 +367,5 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_facets_nonio.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_conv.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/quoted_string.h \
- D:\Game\SDLShooter\src\Game.h
+ D:\Game\SDLShooter\src\Game.h D:\Game\SDLShooter\src\SceneTitle.h \
+ D:\Game\SDLShooter\src\object.h

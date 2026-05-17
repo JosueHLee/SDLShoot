@@ -7,11 +7,13 @@
 #include "Game.h"
 #include <random>
 #include <string>
+#include "SceneTitle.h"
 
-SceneMain::SceneMain(): game(Game::getInsatnce())
+SceneMain::SceneMain()
 {
-
+  
 }
+
 SceneMain::~SceneMain()
 {
 
@@ -145,20 +147,20 @@ void SceneMain::handleEvent(SDL_Event *event)
 {
   switch(event->type)
   {
-    case SDL_KEYDOWN:
-      if(event->key.keysym.scancode == SDL_SCANCODE_SPACE)
-      {
-        game.setStatus(!game.getStatus());
-      }
-      break;
+    // case SDL_KEYDOWN:
+    //   if(event->key.keysym.scancode == SDL_SCANCODE_SPACE)
+    //   {
+    //     game.setStatus(!game.getStatus());
+    //   }
+    //   break;
   }
 }
 void SceneMain::update(float deltaTime)
 {
-  if(game.getStatus() == PAUSE)
-  {
-    return;
-  }
+  // if(game.getStatus() == PAUSE)
+  // {
+  //   return;
+  // }
   generateEnemy();
   frameRateCompute(deltaTime);
   computeScoreCard();
@@ -639,8 +641,8 @@ void SceneMain::updatePlayer()
   }
   if(player.currentHealth <= 0)
   {
-    int status = OVER;
-    game.setStatus(status);
+    Scene *new_scene = new SceneTitle();
+    game.changeScene(new_scene);
   }
 }
 

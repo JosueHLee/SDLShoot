@@ -9,9 +9,6 @@
 #include <map>
 #include <SDL_mixer.h>
 
-//此处解决循环依赖问题，详见前向声明
-class Game;
-
 class SceneMain : public Scene
 {
   public:
@@ -64,7 +61,6 @@ class SceneMain : public Scene
     void renderScoreCard();
 
   private:
-    Game &game;
     Background nearStars;
     Background farStars;
     TTF_Font *font1;
@@ -78,7 +74,7 @@ class SceneMain : public Scene
     std::uniform_real_distribution<float> dis;
 
     //背景音乐和音效
-    Mix_Music *bgm;
+    //Mix_Music *bgm;
     std::map<std::string, Mix_Chunk*> sounds;
     
     Player player;
