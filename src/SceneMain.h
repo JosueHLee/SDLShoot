@@ -64,8 +64,8 @@ class SceneMain : public Scene
     Background nearStars;
     Background farStars;
     TTF_Font *font1;
-    FrameRate frameRate;
-    ScoreCard scoreCard;
+    TextCard frameRate;
+    TextCard scoreCard;
     int score = 0;
     
 

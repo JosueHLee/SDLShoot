@@ -40,5 +40,11 @@
   "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\SceneTitle.cpp.obj -c D:\\Game\\SDLShooter\\src\\SceneTitle.cpp",
   "file": "D:/Game/SDLShooter/src/SceneTitle.cpp",
   "output": "CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj"
+},
+{
+  "directory": "D:/Game/SDLShooter/build",
+  "command": "D:\\PathVariable\\mingw64\\bin\\g++.exe  @CMakeFiles/SDLShooter-Windows.dir/includes_CXX.rsp -g -std=gnu++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\SDLShooter-Windows.dir\\src\\SceneEnd.cpp.obj -c D:\\Game\\SDLShooter\\src\\SceneEnd.cpp",
+  "file": "D:/Game/SDLShooter/src/SceneEnd.cpp",
+  "output": "CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.obj"
 }
 ]

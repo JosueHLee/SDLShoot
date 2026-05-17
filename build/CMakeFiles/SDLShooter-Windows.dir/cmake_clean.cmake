@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/SDLShooter-Windows.dir/src/Object.cpp.obj.d"
   "CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj"
   "CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.obj.d"
+  "CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.obj"
+  "CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.obj.d"
   "CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj"
   "CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj.d"
   "CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj"

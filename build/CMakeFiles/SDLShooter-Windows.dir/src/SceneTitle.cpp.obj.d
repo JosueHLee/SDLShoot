@@ -199,14 +199,12 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
  D:/Library/SDL2/include/SDL_mixer.h D:/Library/SDL2/include/SDL_ttf.h \
  D:/Library/SDL2/include/SDL.h D:\Game\SDLShooter\src\object.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iostream \
+ D:\Game\SDLShooter\src\System.h D:/Library/SDL2/include/SDL_image.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ostream \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ios \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iosfwd \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stringfwd.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/memoryfwd.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/char_traits.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/postypes.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cwchar \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/wchar.h \
@@ -215,41 +213,26 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_stat64.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/swprintf.inl \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/exception \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/version.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception_ptr.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception_defines.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/cxxabi_init_exception.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/typeinfo \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/hash_bytes.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/new \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/move.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/type_traits \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/nested_exception.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/char_traits.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/version.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/allocator.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/c++allocator.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/new_allocator.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/new \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/functexcept.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception_defines.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/move.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/cpp_type_traits.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/localefwd.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/clocale \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/locale.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stdio.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iosfwd \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cctype \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/ctype.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ios_base.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/atomicity.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/sys/timeb_s.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_classes.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/allocator.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/c++allocator.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/new_allocator.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/functexcept.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/cpp_type_traits.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream_insert.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/cxxabi_forced.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_iterator_base_funcs.h \
@@ -279,6 +262,7 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_construct.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string_view \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/functional_hash.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/hash_bytes.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/string_view.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/string_conversions.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cstdio \
@@ -290,6 +274,23 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/uses_allocator.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/uses_allocator_args.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/tuple \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/iostream \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ostream \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ios \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/exception \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/exception_ptr.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/cxxabi_init_exception.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/typeinfo \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/nested_exception.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ios_base.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/atomicity.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/sys/timeb_s.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_classes.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_classes.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/system_error \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
@@ -308,8 +309,7 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/istream \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/istream.tcc \
- D:/Library/SDL2/include/SDL_image.h D:\Game\SDLShooter\src\Game.h \
- D:\Game\SDLShooter\src\System.h D:\Game\SDLShooter\src\SceneMain.h \
+ D:\Game\SDLShooter\src\Game.h D:\Game\SDLShooter\src\SceneMain.h \
  D:\Game\SDLShooter\src\Object.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/list \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_list.h \

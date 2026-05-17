@@ -367,5 +367,4 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneMain.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_facets_nonio.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/locale_conv.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/quoted_string.h \
- D:\Game\SDLShooter\src\Game.h D:\Game\SDLShooter\src\SceneTitle.h \
- D:\Game\SDLShooter\src\object.h
+ D:\Game\SDLShooter\src\Game.h D:\Game\SDLShooter\src\SceneEnd.h

@@ -200,6 +200,30 @@ src/Scene.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/Scene.cpp.s
 .PHONY : src/Scene.cpp.s
 
+src/SceneEnd.obj: src/SceneEnd.cpp.obj
+.PHONY : src/SceneEnd.obj
+
+# target to build an object file
+src/SceneEnd.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.obj
+.PHONY : src/SceneEnd.cpp.obj
+
+src/SceneEnd.i: src/SceneEnd.cpp.i
+.PHONY : src/SceneEnd.i
+
+# target to preprocess a source file
+src/SceneEnd.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.i
+.PHONY : src/SceneEnd.cpp.i
+
+src/SceneEnd.s: src/SceneEnd.cpp.s
+.PHONY : src/SceneEnd.s
+
+# target to generate assembly for a file
+src/SceneEnd.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\SDLShooter-Windows.dir\build.make CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.s
+.PHONY : src/SceneEnd.cpp.s
+
 src/SceneMain.obj: src/SceneMain.cpp.obj
 .PHONY : src/SceneMain.obj
 
@@ -314,6 +338,9 @@ help:
 	@echo ... src/Scene.obj
 	@echo ... src/Scene.i
 	@echo ... src/Scene.s
+	@echo ... src/SceneEnd.obj
+	@echo ... src/SceneEnd.i
+	@echo ... src/SceneEnd.s
 	@echo ... src/SceneMain.obj
 	@echo ... src/SceneMain.i
 	@echo ... src/SceneMain.s

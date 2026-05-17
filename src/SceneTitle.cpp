@@ -70,8 +70,8 @@ void SceneTitle::renderTitle()
 {
   titleCard.surface = TTF_RenderUTF8_Solid(titleCard.font, game.getTitle(), titleCard.color);
   titleCard.textTexture =  SDL_CreateTextureFromSurface(game.getRenderer(), titleCard.surface);
-  titleCard.height = 30;
-  titleCard.width = std::string(game.getTitle()).length() * titleCard.height;
+  titleCard.height = titleCard.surface->h;
+  titleCard.width = titleCard.surface->w;
   titleCard.position.x = game.getWindowWidth() / 2 - titleCard.width / 2;
   titleCard.position.y = game.getWindowHeight() / 2 - titleCard.height / 2;
   SDL_Rect titleCardRect = {
@@ -89,8 +89,9 @@ void SceneTitle::renderHint()
   std::string hintInfo = "press SPACE to start game";
   hintCard.surface = TTF_RenderUTF8_Solid(hintCard.font, hintInfo.c_str(), hintCard.color);
   hintCard.textTexture =  SDL_CreateTextureFromSurface(game.getRenderer(), hintCard.surface);
-  hintCard.height = 18;
-  hintCard.width = hintInfo.length() * hintCard.height;
+  //surface就是图片，可以直接获取宽和高
+  hintCard.height = hintCard.surface->h;
+  hintCard.width = hintCard.surface->w;
   hintCard.position.x = game.getWindowWidth() / 2 - hintCard.width / 2;
   hintCard.position.y = game.getWindowHeight() / 4 * 3 - hintCard.height / 2;
   SDL_Rect hintCardRect = {

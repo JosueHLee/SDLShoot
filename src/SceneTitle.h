@@ -3,6 +3,7 @@
 #include "Scene.h"
 #include <SDL_ttf.h>
 #include "object.h"
+#include "System.h"
 
 class SceneTitle: public Scene
 {
@@ -22,7 +23,7 @@ class SceneTitle: public Scene
     TTF_Font *titleFont;
     TTF_Font *textFont;
     float timer = 1.0f;
-    TitleCard titleCard;
-    HintCard hintCard;
+    TextCard titleCard;
+    TextCard hintCard;
 };
 #endif

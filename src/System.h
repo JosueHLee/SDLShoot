@@ -14,7 +14,7 @@ struct Background
   int speed = 30;
   float offset = 0;
 };
-struct FrameRate
+struct TextCard
 {
   TTF_Font *font;
   SDL_Surface *surface;

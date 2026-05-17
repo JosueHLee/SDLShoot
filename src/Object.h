@@ -90,34 +90,4 @@ struct UiHealth
   int width = 0;
   int height = 0;
 };
-struct ScoreCard
-{
-  TTF_Font *font = nullptr;
-  SDL_Surface *surface = nullptr;
-  SDL_Texture *textTexture = nullptr;
-  SDL_Color color;
-  SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
-};
-struct TitleCard
-{
-  TTF_Font *font = nullptr;
-  SDL_Surface *surface = nullptr;
-  SDL_Texture *textTexture = nullptr;
-  SDL_Color color;
-  SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
-};
-struct HintCard
-{
-  TTF_Font *font = nullptr;
-  SDL_Surface *surface = nullptr;
-  SDL_Texture *textTexture = nullptr;
-  SDL_Color color;
-  SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
-};
 #endif

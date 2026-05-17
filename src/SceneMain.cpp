@@ -7,7 +7,7 @@
 #include "Game.h"
 #include <random>
 #include <string>
-#include "SceneTitle.h"
+#include "SceneEnd.h"
 
 SceneMain::SceneMain()
 {
@@ -365,8 +365,8 @@ void SceneMain::frameRateCompute(float deltaTime)
   //第三方库返回指针，必须自己清除
   frameRate.surface = TTF_RenderUTF8_Blended(frameRate.font, fpsInfo.c_str(), frameRate.color);
   frameRate.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), frameRate.surface);
-  frameRate.height = 12;
-  frameRate.width = fpsInfo.length() * frameRate.height;
+  frameRate.height = frameRate.surface->h;
+  frameRate.width = frameRate.surface->w;
   frameRate.position.x = game.getWindowWidth() - frameRate.width;
   frameRate.position.y = game.getWindowHeight() - frameRate.height;
 }
@@ -641,7 +641,7 @@ void SceneMain::updatePlayer()
   }
   if(player.currentHealth <= 0)
   {
-    Scene *new_scene = new SceneTitle();
+    Scene *new_scene = new SceneEnd();
     game.changeScene(new_scene);
   }
 }
@@ -662,6 +662,7 @@ void SceneMain::updateExplosion()
   auto currentTime = SDL_GetTicks();
   for(auto it = explosions.begin(); it != explosions.end();)
   {
+    //为什么在玩家死了以后才出现段错误？
     (*it)->currentFrame = (int)((currentTime - (*it)->startTime) / (1000 / (*it)->FPS));
     if((*it)->currentFrame >= (*it)->totalFrame)
     {
@@ -869,8 +870,8 @@ void SceneMain::computeScoreCard()
   //第三方库返回指针，必须自己清除
   scoreCard.surface = TTF_RenderUTF8_Solid(scoreCard.font, scoreInfo.c_str(), scoreCard.color);
   scoreCard.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), scoreCard.surface);
-  scoreCard.height = 12;
-  scoreCard.width = scoreInfo.length() * scoreCard.height;
+  scoreCard.height = scoreCard.surface->h;
+  scoreCard.width = scoreCard.surface->w;
   scoreCard.position.x = game.getWindowWidth() - scoreCard.width;
   scoreCard.position.y = 0;
 }
