@@ -309,12 +309,18 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/ostream.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/istream \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/istream.tcc \
- D:\Game\SDLShooter\src\Game.h D:\Game\SDLShooter\src\SceneMain.h \
- D:\Game\SDLShooter\src\Object.h \
+ D:\Game\SDLShooter\src\Game.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/map \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_tree.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/aligned_buffer.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/node_handle.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_map.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_multimap.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/erase_if.h \
+ D:\Game\SDLShooter\src\SceneMain.h D:\Game\SDLShooter\src\Object.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/list \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_list.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/allocated_ptr.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/aligned_buffer.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/list.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/random \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cmath \
@@ -346,10 +352,4 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/numeric \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_numeric.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/glue_numeric_defs.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/execution_defs.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/map \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_tree.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/node_handle.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_map.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_multimap.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/erase_if.h
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/execution_defs.h

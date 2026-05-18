@@ -9,6 +9,7 @@
 #include <SDL_image.h>
 #include <SDL_mixer.h>
 #include <SDL_ttf.h>
+#include <map>
 
 /* 将游戏类单例化，使全局能共享其资源，且不会重复创建：
  * 1. 私有化构造器
@@ -45,6 +46,9 @@ class Game
     const char* getTitle(){return title;}
     int getScore(){return score;}
     void addScore(int point){score += point;}
+    void insertRank(std::string name, int score);
+    //返回成员引用相当于返回一个公开的成员，返回变量仍存在本类中，而不会在调用者栈上创建一个新的值
+    std::multimap<int, std::string, std::greater<int>>& getRank() {return rank;}
 
   private:
     Game();
@@ -71,6 +75,8 @@ class Game
     float deltaTime;//实际经过的时间
     Status status = Status::EXEC;
     int score = 0;
+    //声明即定义，但未初始化，可以使用extern将其分开（只声明）
+    std::multimap<int, std::string, std::greater<int>> rank;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };

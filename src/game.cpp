@@ -121,3 +121,11 @@ void Game::changeScene(Scene *scene)
   currentScene = scene;
   currentScene->init();
 }
+void Game::insertRank(std::string name, int score)
+{
+  rank.insert({score, name});
+  if(rank.size() > 8)
+  {
+    rank.erase(rank.end());
+  }
+}

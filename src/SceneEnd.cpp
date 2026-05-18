@@ -1,6 +1,7 @@
 #include "SceneEnd.h"
 #include <iostream>
 #include "Game.h"
+#include "SceneMain.h"
 
 SceneEnd::SceneEnd()
 {
@@ -42,20 +43,33 @@ void SceneEnd::clean()
 }
 void SceneEnd::handleEvent(SDL_Event *event)
 {
-  if(event->type == SDL_TEXTINPUT)
-  {
-    name += event->text.text;
+  if(isTyping)
+  { 
+    if(event->type == SDL_TEXTINPUT)
+    {
+      name += event->text.text;
+    }
+    if(event->type == SDL_KEYDOWN)
+    {
+      if(event->key.keysym.scancode == SDL_SCANCODE_RETURN)
+      {
+        if(name == "")
+        {
+          name = "无名氏";
+        }
+        game.insertRank(name, game.getScore());
+        isTyping = false;
+      }
+      if(event->key.keysym.scancode == SDL_SCANCODE_BACKSPACE)
+      {
+        removeLastUTF8Char();
+      }
+    } 
   }
-  if(event->type == SDL_KEYDOWN)
+  else if(event->key.keysym.scancode == SDL_SCANCODE_RETURN)
   {
-    if(event->key.keysym.scancode == SDL_SCANCODE_RETURN)
-    {
-      isTyping = false;
-    }
-    if(event->key.keysym.scancode == SDL_SCANCODE_BACKSPACE)
-    {
-      removeLastUTF8Char();
-    }
+    Scene *new_scene = new SceneMain();
+    game.changeScene(new_scene);
   }
 }
 void SceneEnd::update(float deltaTime)
@@ -66,25 +80,50 @@ void SceneEnd::update(float deltaTime)
     currentBlinkTime -= blinkTime;
   }
 }
+
 void SceneEnd::render()
 {
+  if(isTyping)
+  {
+    render1();
+  }
+  else
+  {
+    render2();
+  }
+}
+void SceneEnd::render2()
+{
+  TextCard textCard;
+  renderTextCardCenter("得分榜", game.getWindowHeight() / 4, {255, 255, 255, 255}, &textCard);
+  for(auto it = game.getRank().begin(); it != game.getRank().end();)
+  {
+    renderTextCardCenter("1." + (*it).second + " " + std::to_string((*it).first), textCard.position.y + textCard.height, {255, 255, 255, 255}, &textCard);
+    it++;
+  }
+  if(currentBlinkTime < 0.5f)
+    renderTextCardCenter("按回车重新开始游戏", game.getWindowHeight() / 8 * 7, {255, 255, 255, 255}, &textCard);
+}
+void SceneEnd::render1()
+{
+  TextCard textCard;
   renderTextCardCenter("YOUR SCORE: " + std::to_string(game.getScore()), game.getWindowHeight() / 4, 
-    {0, 255, 0, 255});
-  renderTextCardCenter("GAME OVER", game.getWindowHeight() / 2, {255, 255, 255, 255});
+    {0, 255, 0, 255}, &textCard);
+  renderTextCardCenter("GAME OVER", game.getWindowHeight() / 2, {255, 255, 255, 255}, &textCard);
   renderTextCardCenter("print your name, press 'enter' to comfirm:", game.getWindowHeight() / 8 * 5, 
-    {255, 255, 255, 255});
+    {255, 255, 255, 255}, &textCard);
   if(name != "")
   {
-    SDL_FPoint position =  renderTextCardCenter(name, game.getWindowHeight() / 4 * 3, 
-    {0, 204, 204, 255});
+    renderTextCardCenter(name, game.getWindowHeight() / 4 * 3, 
+    {0, 204, 204, 255}, &textCard);
     if(currentBlinkTime < 0.5f)
-      renderTextCard("_", position, {0, 204, 204, 255});
+      renderTextCard("_", {textCard.position.x + textCard.width, textCard.position.y}, {0, 204, 204, 255});
   }
   else if(currentBlinkTime < 0.5f)
       renderTextCardCenter("_", game.getWindowHeight() / 4 * 3, 
-        {0, 204, 204, 255});
+        {0, 204, 204, 255}, &textCard);
 }
-SDL_FPoint SceneEnd::renderTextCardCenter(std::string text, float y, SDL_Color color)
+void SceneEnd::renderTextCardCenter(std::string text, float y, SDL_Color color, TextCard *textcard)
 {
   SDL_Surface *surface = TTF_RenderUTF8_Blended(textFont, text.c_str(), color);
   SDL_Texture *textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), surface);
@@ -100,7 +139,10 @@ SDL_FPoint SceneEnd::renderTextCardCenter(std::string text, float y, SDL_Color c
   SDL_RenderCopy(game.getRenderer(), textTexture, NULL, &textCardRect);
   SDL_FreeSurface(surface);
   SDL_DestroyTexture(textTexture);
-  return {x + width, y};
+  textcard->position.x = x;
+  textcard->position.y = y;
+  textcard->width = width;
+  textcard->height = height;
 }
 void SceneEnd::renderTextCard(std::string text, SDL_FPoint position, SDL_Color color)
 {

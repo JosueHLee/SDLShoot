@@ -17,10 +17,12 @@ class SceneEnd: public Scene
     void render() override;
     void clean() override;
 
-    //返回文字末尾的坐标
-    SDL_FPoint renderTextCardCenter(std::string text, float height, SDL_Color color);
+    //返回文字末尾的坐标，似乎是专门为光标准备的一样，用一个结构体指针存取x，y，w，h应该好点
+    void renderTextCardCenter(std::string text, float height, SDL_Color color, TextCard *textcard);
     void removeLastUTF8Char();
     void renderTextCard(std::string text, SDL_FPoint position, SDL_Color color);
+    void render1();
+    void render2();
 
   private:
     TTF_Font *textFont;
