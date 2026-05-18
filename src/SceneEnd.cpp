@@ -66,10 +66,12 @@ void SceneEnd::handleEvent(SDL_Event *event)
       }
     } 
   }
-  else if(event->key.keysym.scancode == SDL_SCANCODE_RETURN)
+  else if(event->key.keysym.scancode == SDL_SCANCODE_R)
   {
     Scene *new_scene = new SceneMain();
     game.changeScene(new_scene);
+    game.setScore(0);
+    
   }
 }
 void SceneEnd::update(float deltaTime)
@@ -96,13 +98,15 @@ void SceneEnd::render2()
 {
   TextCard textCard;
   renderTextCardCenter("得分榜", game.getWindowHeight() / 4, {255, 255, 255, 255}, &textCard);
+  int i = 1;
   for(auto it = game.getRank().begin(); it != game.getRank().end();)
   {
-    renderTextCardCenter("1." + (*it).second + " " + std::to_string((*it).first), textCard.position.y + textCard.height, {255, 255, 255, 255}, &textCard);
+    renderTextCardCenter(std::to_string(i) + "." + (*it).second + " " + std::to_string((*it).first), textCard.position.y + textCard.height, {255, 255, 255, 255}, &textCard);
+    i++;
     it++;
   }
   if(currentBlinkTime < 0.5f)
-    renderTextCardCenter("按回车重新开始游戏", game.getWindowHeight() / 8 * 7, {255, 255, 255, 255}, &textCard);
+    renderTextCardCenter("按R重新开始游戏", game.getWindowHeight() / 8 * 7, {255, 255, 255, 255}, &textCard);
 }
 void SceneEnd::render1()
 {

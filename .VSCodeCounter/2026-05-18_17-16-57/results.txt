@@ -1,0 +1,39 @@
+Date : 2026-05-18 17:16:57
+Directory : d:\Game\SDLShooter\src
+Total : 15 files,  1543 codes, 85 comments, 114 blanks, all 1742 lines
+
+Languages
++----------+------------+------------+------------+------------+------------+
+| language | files      | code       | comment    | blank      | total      |
++----------+------------+------------+------------+------------+------------+
+| C++      |         15 |      1,543 |         85 |        114 |      1,742 |
++----------+------------+------------+------------+------------+------------+
+
+Directories
++---------------------------------------+------------+------------+------------+------------+------------+
+| path                                  | files      | code       | comment    | blank      | total      |
++---------------------------------------+------------+------------+------------+------------+------------+
+| .                                     |         15 |      1,543 |         85 |        114 |      1,742 |
++---------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++---------------------------------------+----------+------------+------------+------------+------------+
+| filename                              | language | code       | comment    | blank      | total      |
++---------------------------------------+----------+------------+------------+------------+------------+
+| d:\Game\SDLShooter\src\Game.cpp       | C++      |        117 |          3 |         11 |        131 |
+| d:\Game\SDLShooter\src\Game.h         | C++      |         61 |         12 |         10 |         83 |
+| d:\Game\SDLShooter\src\Object.cpp     | C++      |          1 |          0 |          0 |          1 |
+| d:\Game\SDLShooter\src\Object.h       | C++      |         83 |          0 |         10 |         93 |
+| d:\Game\SDLShooter\src\Scene.cpp      | C++      |          5 |          0 |          1 |          6 |
+| d:\Game\SDLShooter\src\Scene.h        | C++      |         20 |          2 |          5 |         27 |
+| d:\Game\SDLShooter\src\SceneEnd.cpp   | C++      |        169 |          1 |          6 |        176 |
+| d:\Game\SDLShooter\src\SceneEnd.h     | C++      |         29 |          1 |          6 |         36 |
+| d:\Game\SDLShooter\src\SceneMain.cpp  | C++      |        816 |         50 |         41 |        907 |
+| d:\Game\SDLShooter\src\SceneMain.h    | C++      |         74 |         13 |         16 |        103 |
+| d:\Game\SDLShooter\src\SceneTitle.cpp | C++      |        102 |          1 |          4 |        107 |
+| d:\Game\SDLShooter\src\SceneTitle.h   | C++      |         26 |          0 |          3 |         29 |
+| d:\Game\SDLShooter\src\System.cpp     | C++      |          1 |          0 |          0 |          1 |
+| d:\Game\SDLShooter\src\System.h       | C++      |         31 |          1 |          1 |         33 |
+| d:\Game\SDLShooter\src\main.cpp       | C++      |          8 |          1 |          0 |          9 |
+| Total                                 |          |      1,543 |         85 |        114 |      1,742 |
++---------------------------------------+----------+------------+------------+------------+------------+

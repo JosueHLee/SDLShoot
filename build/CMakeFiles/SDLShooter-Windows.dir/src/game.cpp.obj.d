@@ -351,4 +351,9 @@ CMakeFiles/SDLShooter-Windows.dir/src/Game.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_numeric.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/glue_numeric_defs.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/execution_defs.h \
- D:\Game\SDLShooter\src\SceneTitle.h D:\Game\SDLShooter\src\object.h
+ D:\Game\SDLShooter\src\SceneTitle.h D:\Game\SDLShooter\src\object.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/fstream \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/codecvt.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/basic_file.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/c++io.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/fstream.tcc

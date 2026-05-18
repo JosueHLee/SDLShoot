@@ -1,6 +1,7 @@
 #include "game.h"
 #include "SceneMain.h"
 #include "SceneTitle.h"
+#include <fstream>
 Game::Game()
 {
 
@@ -13,6 +14,7 @@ void Game::init()
 {
   isRunning = true;
   std::cout << title << " is booting..." << std::endl;
+  loadData();
 
   if(SDL_Init(SDL_INIT_EVERYTHING) != 0)
   {
@@ -93,6 +95,7 @@ void Game::handleEvent(SDL_Event *event)
   {
     if (event->type == SDL_QUIT)
     {
+        saveData();
         isRunning = false;
     }
     currentScene->handleEvent(event);
@@ -109,6 +112,7 @@ void Game::clean()
   SDL_DestroyRenderer(renderer);
   SDL_DestroyWindow(window);
   SDL_Quit();
+  rank.clear();
 }
 
 void Game::changeScene(Scene *scene)
@@ -128,4 +132,36 @@ void Game::insertRank(std::string name, int score)
   {
     rank.erase(rank.end());
   }
+}
+void Game::saveData()
+{
+  std::ofstream file;
+  file.open("data.txt", std::ios::out);
+  if(!file)
+  {
+    std::cerr << "open data.txt failed" << std::endl;
+  }
+  for(auto it = rank.begin(); it != rank.end(); it++)
+  {
+    file << (*it).first << " " << (*it).second << std::endl;
+  }
+  file.close();
+}
+void Game::loadData()
+{
+  std::ifstream file;
+  file.open("data.txt", std::ios::in);
+  if(!file)
+  {
+    std::cerr << "open data.txt failed" << std::endl;
+  }
+  std::string line;
+  while(std::getline(file, line))
+  {
+    int i = line.find(' ');
+    int score = std::stoi(line.substr(0, i));
+    std::string name = line.substr(i + 1);
+    rank.insert({score, name});
+  }
+  file.close();
 }

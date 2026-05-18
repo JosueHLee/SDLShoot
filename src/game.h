@@ -48,8 +48,11 @@ class Game
     void addScore(int point){score += point;}
     void insertRank(std::string name, int score);
     //返回成员引用相当于返回一个公开的成员，返回变量仍存在本类中，而不会在调用者栈上创建一个新的值
+    //game被存放在全局数据区，容器被放在栈上，那么是否需要手动清除？
     std::multimap<int, std::string, std::greater<int>>& getRank() {return rank;}
-
+    void saveData();
+    void loadData();
+    void setScore(int new_score){score = new_score;}
   private:
     Game();
     ~Game();
