@@ -21,6 +21,7 @@ class SceneEnd: public Scene
     void renderTextCardCenter(std::string text, float height, SDL_Color color, TextCard *textcard);
     void removeLastUTF8Char();
     void renderTextCard(std::string text, SDL_FPoint position, SDL_Color color);
+    void renderTextCard(std::string text, SDL_FPoint position, SDL_Color color, bool isFromRight);
     void render1();
     void render2();
 

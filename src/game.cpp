@@ -130,7 +130,8 @@ void Game::insertRank(std::string name, int score)
   rank.insert({score, name});
   if(rank.size() > 8)
   {
-    rank.erase(rank.end());
+    //end不是最后一个元素，是最后一个元素的下一个空隙
+    rank.erase(--rank.end());
   }
 }
 void Game::saveData()
@@ -155,12 +156,10 @@ void Game::loadData()
   {
     std::cerr << "open data.txt failed" << std::endl;
   }
-  std::string line;
-  while(std::getline(file, line))
+  int score;
+  std::string name;
+  while(file >> score >> name)
   {
-    int i = line.find(' ');
-    int score = std::stoi(line.substr(0, i));
-    std::string name = line.substr(i + 1);
     rank.insert({score, name});
   }
   file.close();

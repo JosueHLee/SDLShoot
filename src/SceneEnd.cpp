@@ -97,11 +97,13 @@ void SceneEnd::render()
 void SceneEnd::render2()
 {
   TextCard textCard;
-  renderTextCardCenter("得分榜", game.getWindowHeight() / 4, {255, 255, 255, 255}, &textCard);
+  renderTextCardCenter("得分榜",20, {255, 255, 255, 255}, &textCard);
   int i = 1;
+  float posY = game.getWindowHeight() * 0.1;
   for(auto it = game.getRank().begin(); it != game.getRank().end();)
   {
-    renderTextCardCenter(std::to_string(i) + "." + (*it).second + " " + std::to_string((*it).first), textCard.position.y + textCard.height, {255, 255, 255, 255}, &textCard);
+    renderTextCard(std::to_string(i) + "." + (*it).second, {100, i * posY}, {255,255,255,255});
+    renderTextCard(std::to_string((*it).first), {100, i * posY}, {255,255,255,255}, true);
     i++;
     it++;
   }
@@ -156,6 +158,22 @@ void SceneEnd::renderTextCard(std::string text, SDL_FPoint position, SDL_Color c
   int height = surface->h;
   SDL_Rect textCardRect = {
     static_cast<int>(position.x),
+    static_cast<int>(position.y),
+    width,
+    height
+  };
+  SDL_RenderCopy(game.getRenderer(), textTexture, NULL, &textCardRect);
+  SDL_FreeSurface(surface);
+  SDL_DestroyTexture(textTexture);
+}
+void SceneEnd::renderTextCard(std::string text, SDL_FPoint position, SDL_Color color, bool isFromRight)
+{
+  SDL_Surface *surface = TTF_RenderUTF8_Blended(textFont, text.c_str(), color);
+  SDL_Texture *textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), surface);
+  int width = surface->w;
+  int height = surface->h;
+  SDL_Rect textCardRect = {
+    isFromRight? static_cast<int>(game.getWindowWidth() -  position.x) : static_cast<int>(position.x),
     static_cast<int>(position.y),
     width,
     height
