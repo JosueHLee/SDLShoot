@@ -21,6 +21,7 @@ SceneMain::~SceneMain()
 
 void SceneMain::init()
 {
+  isDead = false;
   //初始化随机数生成器
   std::random_device rd;
   gen = std::mt19937(rd());
@@ -132,7 +133,7 @@ void SceneMain::init()
   sounds["player_shoot"] = Mix_LoadWAV("assets/sound/laser_shoot4.wav");
   sounds["enemy_shoot"] = Mix_LoadWAV("assets/sound/xs_laser.wav");
   sounds["get_item"] = Mix_LoadWAV("assets/sound/eff5.wav");
-  sounds["enemy_explode"] = Mix_LoadWAV("assets/sound/explosion1.wav");
+  sounds["explode"] = Mix_LoadWAV("assets/sound/explosion1.wav");
   sounds["hit_player"] = Mix_LoadWAV("assets/sound/eff11.wav");
 
   //初始化生命值UI
@@ -169,23 +170,43 @@ void SceneMain::update(float deltaTime)
   updateEnemy(deltaTime);
   shootProjectileEnemy();
   updateProjectileEnemy(deltaTime);
+   //这个切换场景会导致所有资源被清除，如果不放在最后，会有野指针
+  //不应该直接在子方法中切换场景，而是设置标志位
   updatePlayer();
+
   updateExplosion();
   updateItem(deltaTime);
   updateBackground(deltaTime);
+
+  if(isDead)
+  {
+    if(currentDelayTime < delayTime)
+    {
+      currentDelayTime += deltaTime;
+    }
+    else
+    {
+      Scene *new_scene = new SceneEnd();
+      game.changeScene(new_scene);
+    }
+  }
 }
 void SceneMain::render()
 {
-  //用这个强转不会报错
-  SDL_Rect playerRect = {
-    static_cast<int>(player.position.x), 
-    static_cast<int>(player.position.y), 
-    player.width, 
-    player.height};
+  
   
   renderBackground();
   renderProjectilePlayer();
-  SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
+  if(!isDead)
+  {
+    //用这个强转不会报错
+    SDL_Rect playerRect = {
+      static_cast<int>(player.position.x), 
+      static_cast<int>(player.position.y), 
+      player.width, 
+      player.height};
+    SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
+  }
   renderEnemy();
   renderProjectileEnemy();
   renderExplosion();
@@ -641,14 +662,20 @@ void SceneMain::updatePlayer()
   }
   if(player.currentHealth <= 0)
   {
-    Scene *new_scene = new SceneEnd();
-    game.changeScene(new_scene);
+    isDead = true;
+    generatePlayerExplosion(&player);
+
+    //避免爆炸后还能进行碰撞检测
+    player.position.x = -game.getMargin();
+    player.position.y = -game.getMargin();
+    player.width = 0;
+    player.height = 0;
   }
 }
 
 void SceneMain::generateExplosion(Enemy *enemy)
 {
-  Mix_PlayChannel(-1, sounds["enemy_explode"], 0);
+  Mix_PlayChannel(-1, sounds["explode"], 0);
   Explosion *explosion = new Explosion(explosionTemplate);
   //从中心爆炸
   explosion->position.x = enemy->position.x + enemy->width / 2 - explosion->width / 2;
@@ -874,4 +901,14 @@ void SceneMain::computeScoreCard()
   scoreCard.width = scoreCard.surface->w;
   scoreCard.position.x = game.getWindowWidth() - scoreCard.width;
   scoreCard.position.y = 0;
+}
+void SceneMain::generatePlayerExplosion(Player *player)
+{
+  Mix_PlayChannel(-1, sounds["explode"], 0);
+  Explosion *explosion = new Explosion(explosionTemplate);
+  //从中心爆炸
+  explosion->position.x = player->position.x + player->width / 2 - explosion->width / 2;
+  explosion->position.y = player->position.y + player->height / 2 - explosion->height / 2;
+  explosion->startTime = SDL_GetTicks();
+  explosions.push_back(explosion);
 }

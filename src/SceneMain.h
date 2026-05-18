@@ -40,6 +40,7 @@ class SceneMain : public Scene
     void updatePlayer();
     //爆炸效果
     void generateExplosion(Enemy *enemy);
+    void generatePlayerExplosion(Player *player);
     void updateExplosion();
     void renderExplosion();
     //物品生成
@@ -94,6 +95,10 @@ class SceneMain : public Scene
     std::list<Item*> items;
 
     UiHealth uiHealth;
+    bool isDead; //场景结束标志
+
+    float delayTime = 3.0f;
+    float currentDelayTime = 0.0f;
 
 };
 #endif
