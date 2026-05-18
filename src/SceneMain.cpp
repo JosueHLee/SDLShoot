@@ -148,31 +148,16 @@ void SceneMain::handleEvent(SDL_Event *event)
 {
   switch(event->type)
   {
-    // case SDL_KEYDOWN:
-    //   if(event->key.keysym.scancode == SDL_SCANCODE_SPACE)
-    //   {
-    //     game.setStatus(!game.getStatus());
-    //   }
-    //   break;
   }
 }
 void SceneMain::update(float deltaTime)
 {
-  // if(game.getStatus() == PAUSE)
-  // {
-  //   return;
-  // }
   generateEnemy();
   frameRateCompute(deltaTime);
   computeScoreCard();
-  keyboardControl(deltaTime);
   updateProjectilePlayer(deltaTime);
   updateEnemy(deltaTime);
-  shootProjectileEnemy();
   updateProjectileEnemy(deltaTime);
-   //这个切换场景会导致所有资源被清除，如果不放在最后，会有野指针
-  //不应该直接在子方法中切换场景，而是设置标志位
-  updatePlayer();
 
   updateExplosion();
   updateItem(deltaTime);
@@ -188,7 +173,15 @@ void SceneMain::update(float deltaTime)
     {
       Scene *new_scene = new SceneEnd();
       game.changeScene(new_scene);
+      
     }
+  }
+  else
+  {
+    //玩家死亡后不应该能继续操作、敌人再锁定、玩家状态不再更新
+    keyboardControl(deltaTime);
+    shootProjectileEnemy();
+    updatePlayer();
   }
 }
 void SceneMain::render()
@@ -520,7 +513,7 @@ void SceneMain::updateEnemy(float deltaTime)
 }
 void SceneMain::destroyEnemy(Enemy *enemy)
 {
-  score += 10;
+  game.addScore(10);
   generateExplosion(enemy);
   generateItem(enemy);
   delete enemy;
@@ -582,7 +575,7 @@ void SceneMain::updateProjectileEnemy(float deltaTime)
         player.width,
         player.height
       };
-      if(SDL_HasIntersection(&playerRect, &projectileEnemyRect))
+      if(!isDead && SDL_HasIntersection(&playerRect, &projectileEnemyRect))
       {
         Mix_PlayChannel(-1, sounds["hit_player"], 0);
         player.currentHealth -= (*it)->damage;
@@ -666,10 +659,10 @@ void SceneMain::updatePlayer()
     generatePlayerExplosion(&player);
 
     //避免爆炸后还能进行碰撞检测
-    player.position.x = -game.getMargin();
-    player.position.y = -game.getMargin();
-    player.width = 0;
-    player.height = 0;
+    // player.position.x = -game.getMargin();
+    // player.position.y = -game.getMargin();
+    // player.width = 0;
+    // player.height = 0;
   }
 }
 
@@ -798,7 +791,7 @@ void SceneMain::renderItem()
 }
 void SceneMain::getItem(Item *item)
 {
-  score += 5;
+  game.addScore(5);
   switch(item->type)
   {
     case ItemType::LIFE:
@@ -893,7 +886,7 @@ void SceneMain::renderScoreCard()
 }
 void SceneMain::computeScoreCard()
 {
-  std::string scoreInfo = "Score: " +  std::to_string(score);
+  std::string scoreInfo = "Score: " +  std::to_string(game.getScore());
   //第三方库返回指针，必须自己清除
   scoreCard.surface = TTF_RenderUTF8_Solid(scoreCard.font, scoreInfo.c_str(), scoreCard.color);
   scoreCard.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), scoreCard.surface);

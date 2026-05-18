@@ -67,7 +67,6 @@ class SceneMain : public Scene
     TTF_Font *font1;
     TextCard frameRate;
     TextCard scoreCard;
-    int score = 0;
     
 
     //随机数

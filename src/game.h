@@ -43,6 +43,8 @@ class Game
     Status getStatus(){return status;}
     void setStatus(Status s_status){status = s_status;}
     const char* getTitle(){return title;}
+    int getScore(){return score;}
+    void addScore(int point){score += point;}
 
   private:
     Game();
@@ -68,6 +70,7 @@ class Game
     int frameTime = 1000 / FPS;//每一帧持续的时间
     float deltaTime;//实际经过的时间
     Status status = Status::EXEC;
+    int score = 0;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };

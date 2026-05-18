@@ -11,8 +11,8 @@ struct Player
   int width = 0;
   int height = 0;
   float speed = 200;//每秒移动的像素值
-  int currentHealth = 10;
-  int maxHealth = 10;
+  int currentHealth = 1;
+  int maxHealth = 1;
 
   Uint32 coolDown = 500; //500ms
   Uint32 lastShootTime = 0;

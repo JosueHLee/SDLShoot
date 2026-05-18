@@ -4,6 +4,7 @@
 #include "Scene.h"
 #include <SDL_ttf.h>
 #include "System.h"
+#include <string>
 
 class SceneEnd: public Scene
 {
@@ -16,11 +17,18 @@ class SceneEnd: public Scene
     void render() override;
     void clean() override;
 
-    void renderTitleCard();
+    //返回文字末尾的坐标
+    SDL_FPoint renderTextCardCenter(std::string text, float height, SDL_Color color);
+    void removeLastUTF8Char();
+    void renderTextCard(std::string text, SDL_FPoint position, SDL_Color color);
 
   private:
     TTF_Font *textFont;
-    TextCard titleCard;
+    std::string name;
+    bool isTyping;
+
+    float blinkTime = 1.0f;
+    float currentBlinkTime = 0.0f;
 };
 
 #endif
