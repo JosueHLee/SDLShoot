@@ -1,7 +1,7 @@
 #ifndef SCENETITLE_H
 #define SCENETITLE_H
 #include "Scene.h"
-#include <SDL_ttf.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include "object.h"
 #include "System.h"
 

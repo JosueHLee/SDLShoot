@@ -1,15 +1,15 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 
-#include <SDL.h>
-#include <SDL_ttf.h>
+#include <SDL3/SDL.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 struct Player
 {
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   float speed = 200;//每秒移动的像素值
   int currentHealth = 1;
   int maxHealth = 1;
@@ -22,8 +22,8 @@ struct ProjectilePlayer
 {
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   float speed = 400;
   int damage = 1; //伤害
 };
@@ -32,8 +32,8 @@ struct Enemy
 {
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   float speed = 150; //每秒移动的像素值
   float fluctuation = 50; //速度波动
   int currentHealth = 2;
@@ -49,8 +49,8 @@ struct ProjectileEnemy
   SDL_FPoint direction = {0, 0}; //归一化的方向向量 [cost, sint]
   int damage = 1;
 
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   float speed = 300;
 };
 
@@ -58,8 +58,8 @@ struct Explosion
 {
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   int currentFrame = 0;
   int totalFrame = 0;
   Uint32 startTime = 0;
@@ -77,8 +77,8 @@ struct Item
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
   SDL_FPoint direction = {0, 0}; // 归一化方向
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
   int bounceCount = 3;
   int speed = 100;
   ItemType type = ItemType::LIFE;
@@ -87,7 +87,7 @@ struct UiHealth
 {
   SDL_Texture *texture = nullptr;
   SDL_FPoint position = {0, 0};
-  int width = 0;
-  int height = 0;
+  float width = 0;
+  float height = 0;
 };
 #endif

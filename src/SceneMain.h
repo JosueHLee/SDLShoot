@@ -7,7 +7,7 @@
 #include <list>
 #include <random>
 #include <map>
-#include <SDL_mixer.h>
+#include <SDL3_image/SDL_image.h>
 
 class SceneMain : public Scene
 {
@@ -74,8 +74,8 @@ class SceneMain : public Scene
     std::uniform_real_distribution<float> dis;
 
     //背景音乐和音效
-    //Mix_Music *bgm;
-    std::map<std::string, Mix_Chunk*> sounds;
+    MIX_Track *bgm_track;
+    std::map<std::string, MIX_Audio*> sounds;
     
     Player player;
     ProjectilePlayer projectilePlayerTemplate;

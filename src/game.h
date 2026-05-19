@@ -4,11 +4,10 @@
 #include "Scene.h"
 #include "System.h"
 #include <iostream>
-// #define SDL_MAIN_HANDLED
-#include <SDL.h>
-#include <SDL_image.h>
-#include <SDL_mixer.h>
-#include <SDL_ttf.h>
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <SDL3_mixer/SDL_mixer.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include <map>
 
 /* 将游戏类单例化，使全局能共享其资源，且不会重复创建：
@@ -53,6 +52,7 @@ class Game
     void saveData();
     void loadData();
     void setScore(int new_score){score = new_score;}
+    MIX_Mixer* getMixer(){return mixer;}
   private:
     Game();
     ~Game();
@@ -67,8 +67,8 @@ class Game
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
 
-    int windowWidth = 800;
-    int windowHeight = 600;
+    int windowWidth = 1600;
+    int windowHeight = 1200;
     //屏幕边缘
     int margin = 32;
     int windowX = 100;
@@ -80,6 +80,7 @@ class Game
     int score = 0;
     //声明即定义，但未初始化，可以使用extern将其分开（只声明）
     std::multimap<int, std::string, std::greater<int>> rank;
+    MIX_Mixer *mixer;
 
     const char* title = "Shoot!Shoot!!Shoot!!!";
 };

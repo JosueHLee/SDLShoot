@@ -1,5 +1,5 @@
 #include "SceneMain.h"
-#include <SDL_image.h>
+#include <SDL3_image/SDL_image.h>
 #include <format>
 #include <iostream>
 #include <sstream>
@@ -33,7 +33,7 @@ void SceneMain::init()
   {
     std::cerr << "Load backgound_image failed" << std::endl;
   }
-  SDL_QueryTexture(nearStars.texture, NULL, NULL, &nearStars.width, &nearStars.height);
+  SDL_GetTextureSize(nearStars.texture, &nearStars.width, &nearStars.height);
   nearStars.width /= 2;
   nearStars.height /=2;
   nearStars.offset = -nearStars.height;
@@ -43,7 +43,7 @@ void SceneMain::init()
   {
     std::cerr << "Load backgound_image failed" << std::endl;
   }
-  SDL_QueryTexture(farStars.texture, NULL, NULL, &farStars.width, &farStars.height);
+  SDL_GetTextureSize(farStars.texture,&farStars.width, &farStars.height);
   farStars.width /= 2;
   farStars.height /=2;
   farStars.speed = 15;
@@ -67,7 +67,7 @@ void SceneMain::init()
   {
     std::cerr << "Load explosion_image failed" << std::endl;
   }
-  SDL_QueryTexture(explosionTemplate.texture, NULL, NULL, &explosionTemplate.width, &explosionTemplate.height);
+  SDL_GetTextureSize(explosionTemplate.texture,&explosionTemplate.width, &explosionTemplate.height);
   explosionTemplate.totalFrame = explosionTemplate.width / explosionTemplate.height;
   explosionTemplate.width = explosionTemplate.height;
 
@@ -78,7 +78,7 @@ void SceneMain::init()
     std::cerr << "Load player_image failed" << std::endl;
   }
   //从文件中获取宽和高
-  SDL_QueryTexture(player.texture, NULL, NULL, &player.width, &player.height);
+  SDL_GetTextureSize(player.texture,&player.width, &player.height);
   player.width /= 4;
   player.height /= 4;
   player.position = {
@@ -92,7 +92,7 @@ void SceneMain::init()
   {
     std::cerr << "Load bullet_image failed" << std::endl;
   }
-  SDL_QueryTexture(projectilePlayerTemplate.texture, NULL, NULL, &projectilePlayerTemplate.width, &projectilePlayerTemplate.height);
+  SDL_GetTextureSize(projectilePlayerTemplate.texture,&projectilePlayerTemplate.width, &projectilePlayerTemplate.height);
   projectilePlayerTemplate.width /= 4;
   projectilePlayerTemplate.height /= 4;
 
@@ -102,7 +102,7 @@ void SceneMain::init()
   {
     std::cerr << "Load enemy_image failed" << std::endl;
   }
-  SDL_QueryTexture(enemyTemplate.texture, NULL, NULL, &enemyTemplate.width, &enemyTemplate.height);
+  SDL_GetTextureSize(enemyTemplate.texture, &enemyTemplate.width, &enemyTemplate.height);
   enemyTemplate.width /= 4;
   enemyTemplate.height /= 4;
 
@@ -112,7 +112,7 @@ void SceneMain::init()
   {
     std::cerr << "Load enemy_bullet_image failed" << std::endl;
   }
-  SDL_QueryTexture(projectileEnemyTemplate.texture, NULL, NULL, &projectileEnemyTemplate.width, &projectileEnemyTemplate.height);
+  SDL_GetTextureSize(projectileEnemyTemplate.texture,&projectileEnemyTemplate.width, &projectileEnemyTemplate.height);
   projectileEnemyTemplate.width /= 4;
   projectileEnemyTemplate.height /= 4;
 
@@ -122,19 +122,21 @@ void SceneMain::init()
   {
     std::cerr << "Load item_image failed" << std::endl;
   }
-  SDL_QueryTexture(itemTemplate.texture, NULL, NULL, &itemTemplate.width, &itemTemplate.height);
+  SDL_GetTextureSize(itemTemplate.texture, &itemTemplate.width, &itemTemplate.height);
   itemTemplate.width /= 4;
   itemTemplate.height /= 4;
 
   //初始化音乐
-  bgm = Mix_LoadMUS("assets/music/06_Battle_in_Space_Intro.ogg");
-  Mix_PlayMusic(bgm, -1);
+  bgm = MIX_LoadAudio(game.getMixer(), "assets/music/06_Battle_in_Space_Intro.ogg", true);
+  bgm_track = MIX_CreateTrack(game.getMixer());
+  MIX_SetTrackAudio(bgm_track, bgm);
+  MIX_PlayTrack(bgm_track, 0);
   //这里用枚举类避免硬编码？
-  sounds["player_shoot"] = Mix_LoadWAV("assets/sound/laser_shoot4.wav");
-  sounds["enemy_shoot"] = Mix_LoadWAV("assets/sound/xs_laser.wav");
-  sounds["get_item"] = Mix_LoadWAV("assets/sound/eff5.wav");
-  sounds["explode"] = Mix_LoadWAV("assets/sound/explosion1.wav");
-  sounds["hit_player"] = Mix_LoadWAV("assets/sound/eff11.wav");
+  sounds["player_shoot"] = MIX_LoadAudio(game.getMixer(),"assets/sound/laser_shoot4.wav", true);
+  sounds["enemy_shoot"] = MIX_LoadAudio(game.getMixer(),"assets/sound/xs_laser.wav", true);
+  sounds["get_item"] = MIX_LoadAudio(game.getMixer(), "assets/sound/eff5.wav", true);
+  sounds["explode"] = MIX_LoadAudio(game.getMixer(), "assets/sound/explosion1.wav", true);
+  sounds["hit_player"] = MIX_LoadAudio(game.getMixer(), "assets/sound/eff11.wav", true);
 
   //初始化生命值UI
   uiHealth.texture = IMG_LoadTexture(game.getRenderer(), "assets/image/Health UI Black.png");
@@ -142,7 +144,7 @@ void SceneMain::init()
   {
     std::cerr << "Load uihealth_image failed" << std::endl;
   }
-  SDL_QueryTexture(uiHealth.texture, NULL, NULL, &uiHealth.width, &uiHealth.height);
+  SDL_GetTextureSize(uiHealth.texture, &uiHealth.width, &uiHealth.height);
 }
 void SceneMain::handleEvent(SDL_Event *event)
 {
@@ -186,19 +188,17 @@ void SceneMain::update(float deltaTime)
 }
 void SceneMain::render()
 {
-  
-  
   renderBackground();
   renderProjectilePlayer();
   if(!isDead)
   {
     //用这个强转不会报错
-    SDL_Rect playerRect = {
-      static_cast<int>(player.position.x), 
-      static_cast<int>(player.position.y), 
+    SDL_FRect playerRect = {
+      player.position.x, 
+      player.position.y, 
       player.width, 
       player.height};
-    SDL_RenderCopy(game.getRenderer(), player.texture, NULL, &playerRect);
+    SDL_RenderTexture(game.getRenderer(), player.texture, NULL, &playerRect);
   }
   renderEnemy();
   renderProjectileEnemy();
@@ -247,8 +247,9 @@ void SceneMain::clean()
   }
   if(bgm != nullptr)
   {
-    Mix_HaltMusic();
-    Mix_FreeMusic(bgm);
+    MIX_StopTrack(bgm_track, 0);
+    MIX_DestroyTrack(bgm_track);
+    MIX_DestroyAudio(bgm);
   }
   if(uiHealth.texture != nullptr)
   {
@@ -304,7 +305,7 @@ void SceneMain::clean()
   {
     if(s.second != nullptr)
     {
-      Mix_FreeChunk(s.second);
+      MIX_DestroyAudio(s.second);
     }
   }
   sounds.clear();
@@ -377,7 +378,7 @@ void SceneMain::frameRateCompute(float deltaTime)
   std::string deltaTimeStr = oss.str();
   std::string fpsInfo = "FPS: " +  FPSstr;
   //第三方库返回指针，必须自己清除
-  frameRate.surface = TTF_RenderUTF8_Blended(frameRate.font, fpsInfo.c_str(), frameRate.color);
+  frameRate.surface = TTF_RenderText_Blended(frameRate.font, fpsInfo.c_str(), 0, frameRate.color);
   frameRate.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), frameRate.surface);
   frameRate.height = frameRate.surface->h;
   frameRate.width = frameRate.surface->w;
@@ -397,7 +398,7 @@ void SceneMain::shootProjectilePlayer()
         player.position.x + (float)player.width / 2 - (float)p->width / 2,
         player.position.y};
       projectilesPlayer.push_back(p);
-      Mix_PlayChannel(0, sounds["player_shoot"], 0);
+      MIX_PlayAudio(game.getMixer(), sounds["player_shoot"]);
     }
 }
 void SceneMain::updateProjectilePlayer(float deltaTime)
@@ -413,13 +414,13 @@ void SceneMain::updateProjectilePlayer(float deltaTime)
     else
     {
       bool isHit = false;
-      SDL_Rect projectilePlayerRect = {
-        static_cast<int>((*it)->position.x),
-        static_cast<int>((*it)->position.y),
+      SDL_FRect projectilePlayerRect = {
+        (*it)->position.x,
+        (*it)->position.y,
         (*it)->width,
         (*it)->height
       };
-      SDL_Rect enemyRect = {0, 0, 0, 0};
+      SDL_FRect enemyRect = {0, 0, 0, 0};
       /* 
        * 判断该子弹是否击中敌机，如果击中，则由迭代器删除自动进一
        * 若未击中，则在外部自行迭代
@@ -431,7 +432,7 @@ void SceneMain::updateProjectilePlayer(float deltaTime)
         enemyRect.w = (*eit)->width;
         enemyRect.h = (*eit)->height;
         //子弹击中敌机,敌机生命值减一，子弹消失
-        if(SDL_HasIntersection(&projectilePlayerRect, &enemyRect))
+        if(SDL_HasRectIntersectionFloat(&projectilePlayerRect, &enemyRect))
         {
           isHit = true;
           (*eit)->currentHealth -= (*it)->damage;
@@ -453,27 +454,27 @@ void SceneMain::updateProjectilePlayer(float deltaTime)
 }
 void SceneMain::renderProjectilePlayer()
 {
-  SDL_Rect projectilePlayerRect = {0, 0, 0, 0};
+  SDL_FRect projectilePlayerRect = {0, 0, 0, 0};
   for(auto &p : projectilesPlayer)
   {
-      projectilePlayerRect.x = static_cast<int>(p->position.x);
-      projectilePlayerRect.y = static_cast<int>(p->position.y);
+      projectilePlayerRect.x = p->position.x;
+      projectilePlayerRect.y = p->position.y;
       projectilePlayerRect.w = p->width;
       projectilePlayerRect.h = p->height;
-    SDL_RenderCopy(game.getRenderer(), p->texture, NULL, &projectilePlayerRect);
+    SDL_RenderTexture(game.getRenderer(), p->texture, NULL, &projectilePlayerRect);
   }
 }
 
 void SceneMain::renderEnemy()
 {
-  SDL_Rect enemyRect = {0, 0, 0, 0};
+  SDL_FRect enemyRect = {0, 0, 0, 0};
   for(auto &e : enemies)
   {
-    enemyRect.x = static_cast<int>(e->position.x);
-    enemyRect.y = static_cast<int>(e->position.y);
+    enemyRect.x = e->position.x;
+    enemyRect.y = e->position.y;
     enemyRect.w = e->width; 
     enemyRect.h = e->height;
-    SDL_RenderCopy(game.getRenderer(), e->texture, NULL, &enemyRect);
+    SDL_RenderTexture(game.getRenderer(), e->texture, NULL, &enemyRect);
   }
 }
 void SceneMain::generateEnemy()
@@ -540,7 +541,7 @@ void SceneMain::shootProjectileEnemy()
       pe->position.y = e->position.y + e->height - pe->height / 2; //本来不应该减去子弹的高度，但子弹的素材有太多冗余空白
       computeProjectileDirection(pe->direction, e);
       projectilesEnemy.push_back(pe);
-      Mix_PlayChannel(-1, sounds["enemy_shoot"], 0);
+      MIX_PlayAudio(game.getMixer(), sounds["enemy_shoot"]);
     }
   }
 }
@@ -563,21 +564,21 @@ void SceneMain::updateProjectileEnemy(float deltaTime)
     }
     else
     {
-      SDL_Rect projectileEnemyRect = {
-        static_cast<int>((*it)->position.x),
-        static_cast<int>((*it)->position.y),
+      SDL_FRect projectileEnemyRect = {
+        (*it)->position.x,
+        (*it)->position.y,
         (*it)->width,
          (*it)->height
       };
-      SDL_Rect playerRect = {
-        static_cast<int>(player.position.x),
-        static_cast<int>(player.position.y),
+      SDL_FRect playerRect = {
+        player.position.x,
+        player.position.y,
         player.width,
         player.height
       };
-      if(!isDead && SDL_HasIntersection(&playerRect, &projectileEnemyRect))
+      if(!isDead && SDL_HasRectIntersectionFloat(&playerRect, &projectileEnemyRect))
       {
-        Mix_PlayChannel(-1, sounds["hit_player"], 0);
+        MIX_PlayAudio(game.getMixer(), sounds["hit_player"]);
         player.currentHealth -= (*it)->damage;
         delete (*it);
         it = projectilesEnemy.erase(it);
@@ -591,27 +592,27 @@ void SceneMain::updateProjectileEnemy(float deltaTime)
 }
 void SceneMain::renderProjectileEnemy()
 {
-  SDL_Rect pr = {0, 0, 0, 0};
+  SDL_FRect pr = {0, 0, 0, 0};
   for(auto &p : projectilesEnemy)
   {
-    pr.x = static_cast<int>(p->position.x);
-    pr.y = static_cast<int>(p->position.y);
+    pr.x = p->position.x;
+    pr.y = p->position.y;
     pr.w = p->width;
     pr.h =  p->height;
     float angle = atan2(p->direction.x, p->direction.y) * (180 / M_PI);
-    SDL_RenderCopyEx(game.getRenderer(), p->texture, NULL, &pr, -angle, NULL, SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(game.getRenderer(), p->texture, NULL, &pr, -angle, NULL, SDL_FLIP_NONE);
   }
 }
 
 void SceneMain::updatePlayer()
 {
-  SDL_Rect playerRect = {
-    static_cast<int>(player.position.x),
-    static_cast<int>(player.position.y),
+  SDL_FRect playerRect = {
+    player.position.x,
+    player.position.y,
     player.width,
     player.height
   };
-  SDL_Rect enemyRect = {0, 0, 0, 0};
+  SDL_FRect enemyRect = {0, 0, 0, 0};
   //敌机与玩家碰撞检测
   //为什么it不能用引用
   for(auto it = enemies.begin(); it != enemies.end();)
@@ -620,7 +621,7 @@ void SceneMain::updatePlayer()
     enemyRect.y = (*it)->position.y;
     enemyRect.w = (*it)->width;
     enemyRect.h = (*it)->height;
-    if(SDL_HasIntersection(&enemyRect, &playerRect))
+    if(SDL_HasRectIntersectionFloat(&enemyRect, &playerRect))
     {
       //碰到了敌机直接爆炸，玩家扣除相应血量
       player.currentHealth -= 1;
@@ -634,16 +635,16 @@ void SceneMain::updatePlayer()
     }
   }
   //物品与玩家碰撞检测
-  SDL_Rect itemRect = {0, 0, 0, 0};
+  SDL_FRect itemRect = {0, 0, 0, 0};
   for(auto it = items.begin(); it != items.end();)
   {
     itemRect.x = (*it)->position.x;
     itemRect.y = (*it)->position.y;
     itemRect.w = (*it)->width;
     itemRect.h = (*it)->height;
-    if(SDL_HasIntersection(&itemRect, &playerRect))
+    if(SDL_HasRectIntersectionFloat(&itemRect, &playerRect))
     {
-      Mix_PlayChannel(-1, sounds["get_item"], 0);
+      MIX_PlayAudio(game.getMixer(), sounds["get_item"]);
       getItem(*it);
       delete *it;
       it = items.erase(it);
@@ -668,7 +669,7 @@ void SceneMain::updatePlayer()
 
 void SceneMain::generateExplosion(Enemy *enemy)
 {
-  Mix_PlayChannel(-1, sounds["explode"], 0);
+  MIX_PlayAudio(game.getMixer(), sounds["explode"]);
   Explosion *explosion = new Explosion(explosionTemplate);
   //从中心爆炸
   explosion->position.x = enemy->position.x + enemy->width / 2 - explosion->width / 2;
@@ -697,8 +698,8 @@ void SceneMain::updateExplosion()
 }
 void SceneMain::renderExplosion()
 {
-  SDL_Rect sRect = {0, 0, explosionTemplate.width, explosionTemplate.height};
-  SDL_Rect dRect = {0, 0, 0, 0};
+  SDL_FRect sRect = {0, 0, explosionTemplate.width, explosionTemplate.height};
+  SDL_FRect dRect = {0, 0, 0, 0};
   for(auto &e : explosions)
   {
     sRect.x = e->currentFrame * e->width;
@@ -706,7 +707,7 @@ void SceneMain::renderExplosion()
     dRect.y = e->position.y;
     dRect.w = e->width;
     dRect.h = e->height;
-    SDL_RenderCopy(game.getRenderer(), e->texture, &sRect, &dRect);
+    SDL_RenderTexture(game.getRenderer(), e->texture, &sRect, &dRect);
   }
 }
 
@@ -779,14 +780,14 @@ void SceneMain::updateItem(float deltaTime)
 }
 void SceneMain::renderItem()
 {
-  SDL_Rect itemRect = {0, 0, 0, 0};
+  SDL_FRect itemRect = {0, 0, 0, 0};
   for(auto &i : items)
   {
-    itemRect.x = static_cast<int>(i->position.x);
-    itemRect.y = static_cast<int>(i->position.y);
+    itemRect.x = i->position.x;
+    itemRect.y = i->position.y;
     itemRect.w = i->width;
     itemRect.h = i->height;
-    SDL_RenderCopy(game.getRenderer(), i->texture, NULL, &itemRect);
+    SDL_RenderTexture(game.getRenderer(), i->texture, NULL, &itemRect);
   }
 }
 void SceneMain::getItem(Item *item)
@@ -807,21 +808,21 @@ void SceneMain::getItem(Item *item)
 
 void SceneMain::renderBackground()
 {
-  SDL_Rect backgroundRect = {0, 0, 0, 0};
+  SDL_FRect backgroundRect = {0, 0, 0, 0};
   for(float posY = farStars.offset; posY < game.getWindowHeight(); posY += farStars.height)
   {
     for(float posX = 0; posX < game.getWindowWidth(); posX += farStars.width)
     {
-      backgroundRect = {static_cast<int>(posX), static_cast<int>(posY), farStars.height,  farStars.width};
-      SDL_RenderCopy(game.getRenderer(), farStars.texture, NULL, &backgroundRect);
+      backgroundRect = {posX, posY, (float)farStars.height,  (float)farStars.width};
+      SDL_RenderTexture(game.getRenderer(), farStars.texture, NULL, &backgroundRect);
     }
   }
   for(float posY = nearStars.offset; posY < game.getWindowHeight(); posY += nearStars.height)
   {
     for(float posX = 0; posX < game.getWindowWidth(); posX += nearStars.width)
     {
-      backgroundRect = {static_cast<int>(posX), static_cast<int>(posY), nearStars.height,  nearStars.width};
-      SDL_RenderCopy(game.getRenderer(), nearStars.texture, NULL, &backgroundRect);
+      backgroundRect = {posX, posY, (float)nearStars.height,  (float)nearStars.width};
+      SDL_RenderTexture(game.getRenderer(), nearStars.texture, NULL, &backgroundRect);
     }
   }
 }
@@ -840,18 +841,18 @@ void SceneMain::updateBackground(float deltaTime)
 }
 void SceneMain::renderUiHealth()
 {
-  SDL_Rect uiHealthRect = {0, 0, 0, 0};
+  SDL_FRect uiHealthRect = {0, 0, 0, 0};
   SDL_SetTextureColorMod(uiHealth.texture, 100, 100, 100);
   for(int i = 0; i < player.maxHealth; i++)
   {
     uiHealthRect = {i * uiHealth.width, 0, uiHealth.width, uiHealth.height};
-    SDL_RenderCopy(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
+    SDL_RenderTexture(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
   }
   SDL_SetTextureColorMod(uiHealth.texture, 255, 255, 255);
   for(int i = 0; i < player.currentHealth; i++)
   {
     uiHealthRect = {i * uiHealth.width, 0, uiHealth.width, uiHealth.height};
-    SDL_RenderCopy(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
+    SDL_RenderTexture(game.getRenderer(), uiHealth.texture, NULL, &uiHealthRect);
   }
 }
 void SceneMain::renderUI()
@@ -862,33 +863,33 @@ void SceneMain::renderUI()
 }
 void SceneMain::renderFrameRate()
 {
-  SDL_Rect frameRateRect = {
-    static_cast<int>(frameRate.position.x), 
-    static_cast<int>(frameRate.position.y),
+  SDL_FRect frameRateRect = {
+    frameRate.position.x, 
+    frameRate.position.y,
     frameRate.width,
     frameRate.height
   };
-  SDL_RenderCopy(game.getRenderer(), frameRate.textTexture, NULL, &frameRateRect);
-  SDL_FreeSurface(frameRate.surface);
+  SDL_RenderTexture(game.getRenderer(), frameRate.textTexture, NULL, &frameRateRect);
+  SDL_DestroySurface(frameRate.surface);
   SDL_DestroyTexture(frameRate.textTexture);
 }
 void SceneMain::renderScoreCard()
 {
-  SDL_Rect scoreCardRect = {
-    static_cast<int>(scoreCard.position.x), 
-    static_cast<int>(scoreCard.position.y),
+  SDL_FRect scoreCardRect = {
+    scoreCard.position.x, 
+    scoreCard.position.y,
     scoreCard.width,
     scoreCard.height
   };
-  SDL_RenderCopy(game.getRenderer(), scoreCard.textTexture, NULL, &scoreCardRect);
-  SDL_FreeSurface(scoreCard.surface);
+  SDL_RenderTexture(game.getRenderer(), scoreCard.textTexture, NULL, &scoreCardRect);
+  SDL_DestroySurface(scoreCard.surface);
   SDL_DestroyTexture(scoreCard.textTexture);
 }
 void SceneMain::computeScoreCard()
 {
   std::string scoreInfo = "Score: " +  std::to_string(game.getScore());
   //第三方库返回指针，必须自己清除
-  scoreCard.surface = TTF_RenderUTF8_Solid(scoreCard.font, scoreInfo.c_str(), scoreCard.color);
+  scoreCard.surface = TTF_RenderText_Solid(scoreCard.font, scoreInfo.c_str(), 0, scoreCard.color);
   scoreCard.textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), scoreCard.surface);
   scoreCard.height = scoreCard.surface->h;
   scoreCard.width = scoreCard.surface->w;
@@ -897,7 +898,7 @@ void SceneMain::computeScoreCard()
 }
 void SceneMain::generatePlayerExplosion(Player *player)
 {
-  Mix_PlayChannel(-1, sounds["explode"], 0);
+  MIX_PlayAudio(game.getMixer(), sounds["explode"]);
   Explosion *explosion = new Explosion(explosionTemplate);
   //从中心爆炸
   explosion->position.x = player->position.x + player->width / 2 - explosion->width / 2;

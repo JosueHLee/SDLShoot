@@ -16,11 +16,11 @@ void SceneEnd::init()
 {
   name = "";
   isTyping = true;
-  if(!SDL_IsTextInputActive())
+  if(!SDL_TextInputActive(game.getWindow()))
   {
-    SDL_StartTextInput();
+    SDL_StartTextInput(game.getWindow());
   }
-  if(!SDL_IsTextInputActive())
+  if(!SDL_TextInputActive(game.getWindow()))
   {
     std::cout << "start text_input failed!" << std::endl;
   }
@@ -36,22 +36,22 @@ void SceneEnd::clean()
   {
     TTF_CloseFont(textFont);
   }
-  if(SDL_IsTextInputActive())
+  if(SDL_TextInputActive(game.getWindow()))
   {
-    SDL_StopTextInput();
+    SDL_StopTextInput(game.getWindow());
   }
 }
 void SceneEnd::handleEvent(SDL_Event *event)
 {
   if(isTyping)
   { 
-    if(event->type == SDL_TEXTINPUT)
+    if(event->type == SDL_EVENT_TEXT_INPUT)
     {
       name += event->text.text;
     }
-    if(event->type == SDL_KEYDOWN)
+    if(event->type == SDL_EVENT_KEY_DOWN)
     {
-      if(event->key.keysym.scancode == SDL_SCANCODE_RETURN)
+      if(event->key.scancode == SDL_SCANCODE_RETURN)
       {
         if(name == "")
         {
@@ -60,13 +60,13 @@ void SceneEnd::handleEvent(SDL_Event *event)
         game.insertRank(name, game.getScore());
         isTyping = false;
       }
-      if(event->key.keysym.scancode == SDL_SCANCODE_BACKSPACE)
+      if(event->key.scancode == SDL_SCANCODE_BACKSPACE)
       {
         removeLastUTF8Char();
       }
     } 
   }
-  else if(event->key.keysym.scancode == SDL_SCANCODE_R)
+  else if(event->key.scancode == SDL_SCANCODE_R)
   {
     Scene *new_scene = new SceneMain();
     game.changeScene(new_scene);
@@ -131,19 +131,19 @@ void SceneEnd::render1()
 }
 void SceneEnd::renderTextCardCenter(std::string text, float y, SDL_Color color, TextCard *textcard)
 {
-  SDL_Surface *surface = TTF_RenderUTF8_Blended(textFont, text.c_str(), color);
+  SDL_Surface *surface = TTF_RenderText_Blended(textFont, text.c_str(), 0, color);
   SDL_Texture *textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), surface);
   int width = surface->w;
   int height = surface->h;
   float x = game.getWindowWidth() / 2 - width / 2;
-  SDL_Rect textCardRect = {
-    static_cast<int>(x),
-    static_cast<int>(y),
+  SDL_FRect textCardRect = {
+    x,
+    y,
     width,
     height
   };
-  SDL_RenderCopy(game.getRenderer(), textTexture, NULL, &textCardRect);
-  SDL_FreeSurface(surface);
+  SDL_RenderTexture(game.getRenderer(), textTexture, NULL, &textCardRect);
+  SDL_DestroySurface(surface);
   SDL_DestroyTexture(textTexture);
   textcard->position.x = x;
   textcard->position.y = y;
@@ -152,34 +152,34 @@ void SceneEnd::renderTextCardCenter(std::string text, float y, SDL_Color color, 
 }
 void SceneEnd::renderTextCard(std::string text, SDL_FPoint position, SDL_Color color)
 {
-  SDL_Surface *surface = TTF_RenderUTF8_Blended(textFont, text.c_str(), color);
+  SDL_Surface *surface = TTF_RenderText_Blended(textFont, text.c_str(), 0, color);
   SDL_Texture *textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), surface);
   int width = surface->w;
   int height = surface->h;
-  SDL_Rect textCardRect = {
-    static_cast<int>(position.x),
-    static_cast<int>(position.y),
+  SDL_FRect textCardRect = {
+    position.x,
+    position.y,
     width,
     height
   };
-  SDL_RenderCopy(game.getRenderer(), textTexture, NULL, &textCardRect);
-  SDL_FreeSurface(surface);
+  SDL_RenderTexture(game.getRenderer(), textTexture, NULL, &textCardRect);
+  SDL_DestroySurface(surface);
   SDL_DestroyTexture(textTexture);
 }
 void SceneEnd::renderTextCard(std::string text, SDL_FPoint position, SDL_Color color, bool isFromRight)
 {
-  SDL_Surface *surface = TTF_RenderUTF8_Blended(textFont, text.c_str(), color);
+  SDL_Surface *surface = TTF_RenderText_Blended(textFont, text.c_str(), 0, color);
   SDL_Texture *textTexture = SDL_CreateTextureFromSurface(game.getRenderer(), surface);
   int width = surface->w;
   int height = surface->h;
-  SDL_Rect textCardRect = {
-    isFromRight? static_cast<int>(game.getWindowWidth() -  position.x) : static_cast<int>(position.x),
-    static_cast<int>(position.y),
+  SDL_FRect textCardRect = {
+    isFromRight? game.getWindowWidth() -  position.x : position.x,
+    position.y,
     width,
     height
   };
-  SDL_RenderCopy(game.getRenderer(), textTexture, NULL, &textCardRect);
-  SDL_FreeSurface(surface);
+  SDL_RenderTexture(game.getRenderer(), textTexture, NULL, &textCardRect);
+  SDL_DestroySurface(surface);
   SDL_DestroyTexture(textTexture);
 }
 void SceneEnd::removeLastUTF8Char()

@@ -1,218 +1,108 @@
 CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:\Game\SDLShooter\src\SceneTitle.cpp \
  D:\Game\SDLShooter\src\SceneTitle.h D:\Game\SDLShooter\src\Scene.h \
- D:/Library/SDL2/include/SDL.h D:/Library/SDL2/include/SDL_main.h \
- D:/Library/SDL2/include/SDL_stdinc.h \
- D:/Library/SDL2/include/SDL_config.h \
- D:/Library/SDL2/include/SDL_platform.h \
- D:/Library/SDL2/include/begin_code.h \
- D:/Library/SDL2/include/close_code.h \
- D:/Library/SDL2/include/SDL_config_windows.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/winsdkver.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/winapifamily.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sdkddkver.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stddef.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_mac.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_secapi.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/vadefs.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sdks/_mingw_ddk.h \
+ D:/Library/SDL3/include/SDL3/SDL.h \
+ D:/Library/SDL3/include/SDL3/SDL_stdinc.h \
+ D:/Library/SDL3/include/SDL3/SDL_platform_defines.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdarg.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stdarg.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_stdarg.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/vadefs.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_mac.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_secapi.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sdks/_mingw_ddk.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/string.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/wchar.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_wstdlib.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_wctype.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_off_t.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_stat64.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/swprintf.inl \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdint.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stdint.h \
- D:/Library/SDL2/include/SDL_assert.h \
- D:/Library/SDL2/include/SDL_atomic.h D:/Library/SDL2/include/SDL_audio.h \
- D:/Library/SDL2/include/SDL_error.h D:/Library/SDL2/include/SDL_endian.h \
- D:/Library/SDL2/include/SDL_mutex.h D:/Library/SDL2/include/SDL_thread.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stddef.h \
+ D:/Library/SDL3/include/SDL3/SDL_begin_code.h \
+ D:/Library/SDL3/include/SDL3/SDL_close_code.h \
+ D:/Library/SDL3/include/SDL3/SDL_assert.h \
+ D:/Library/SDL3/include/SDL3/SDL_asyncio.h \
+ D:/Library/SDL3/include/SDL3/SDL_atomic.h \
+ D:/Library/SDL3/include/SDL3/SDL_audio.h \
+ D:/Library/SDL3/include/SDL3/SDL_endian.h \
+ D:/Library/SDL3/include/SDL3/SDL_error.h \
+ D:/Library/SDL3/include/SDL3/SDL_mutex.h \
+ D:/Library/SDL3/include/SDL3/SDL_thread.h \
+ D:/Library/SDL3/include/SDL3/SDL_properties.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/process.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_startup.h \
  D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sys/types.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_off_t.h \
- D:/Library/SDL2/include/SDL_rwops.h \
- D:/Library/SDL2/include/SDL_clipboard.h \
- D:/Library/SDL2/include/SDL_cpuinfo.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/intrin.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/setjmp.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/psdk_inc/intrin-impl.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/stdlib.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cstdlib \
+ D:/Library/SDL3/include/SDL3/SDL_iostream.h \
+ D:/Library/SDL3/include/SDL3/SDL_bits.h \
+ D:/Library/SDL3/include/SDL3/SDL_blendmode.h \
+ D:/Library/SDL3/include/SDL3/SDL_camera.h \
+ D:/Library/SDL3/include/SDL3/SDL_pixels.h \
+ D:/Library/SDL3/include/SDL3/SDL_surface.h \
+ D:/Library/SDL3/include/SDL3/SDL_rect.h \
+ D:/Library/SDL3/include/SDL3/SDL_clipboard.h \
+ D:/Library/SDL3/include/SDL3/SDL_cpuinfo.h \
+ D:/Library/SDL3/include/SDL3/SDL_dialog.h \
+ D:/Library/SDL3/include/SDL3/SDL_video.h \
+ D:/Library/SDL3/include/SDL3/SDL_dlopennote.h \
+ D:/Library/SDL3/include/SDL3/SDL_events.h \
+ D:/Library/SDL3/include/SDL3/SDL_gamepad.h \
+ D:/Library/SDL3/include/SDL3/SDL_guid.h \
+ D:/Library/SDL3/include/SDL3/SDL_joystick.h \
+ D:/Library/SDL3/include/SDL3/SDL_power.h \
+ D:/Library/SDL3/include/SDL3/SDL_sensor.h \
+ D:/Library/SDL3/include/SDL3/SDL_keyboard.h \
+ D:/Library/SDL3/include/SDL3/SDL_keycode.h \
+ D:/Library/SDL3/include/SDL3/SDL_scancode.h \
+ D:/Library/SDL3/include/SDL3/SDL_mouse.h \
+ D:/Library/SDL3/include/SDL3/SDL_pen.h \
+ D:/Library/SDL3/include/SDL3/SDL_touch.h \
+ D:/Library/SDL3/include/SDL3/SDL_filesystem.h \
+ D:/Library/SDL3/include/SDL3/SDL_gpu.h \
+ D:/Library/SDL3/include/SDL3/SDL_haptic.h \
+ D:/Library/SDL3/include/SDL3/SDL_hidapi.h \
+ D:/Library/SDL3/include/SDL3/SDL_hints.h \
+ D:/Library/SDL3/include/SDL3/SDL_init.h \
+ D:/Library/SDL3/include/SDL3/SDL_loadso.h \
+ D:/Library/SDL3/include/SDL3/SDL_locale.h \
+ D:/Library/SDL3/include/SDL3/SDL_log.h \
+ D:/Library/SDL3/include/SDL3/SDL_messagebox.h \
+ D:/Library/SDL3/include/SDL3/SDL_metal.h \
+ D:/Library/SDL3/include/SDL3/SDL_misc.h \
+ D:/Library/SDL3/include/SDL3/SDL_platform.h \
+ D:/Library/SDL3/include/SDL3/SDL_process.h \
+ D:/Library/SDL3/include/SDL3/SDL_render.h \
+ D:/Library/SDL3/include/SDL3/SDL_storage.h \
+ D:/Library/SDL3/include/SDL3/SDL_system.h \
+ D:/Library/SDL3/include/SDL3/SDL_time.h \
+ D:/Library/SDL3/include/SDL3/SDL_timer.h \
+ D:/Library/SDL3/include/SDL3/SDL_tray.h \
+ D:/Library/SDL3/include/SDL3/SDL_version.h \
+ D:/Library/SDL3/include/SDL3/SDL_oldnames.h \
+ D:/Library/SDL3/include/SDL3_mixer/SDL_mixer.h \
+ D:/Library/SDL3/include/SDL3_ttf/SDL_ttf.h \
+ D:\Game\SDLShooter\src\object.h D:\Game\SDLShooter\src\System.h \
+ D:/Library/SDL3/include/SDL3_image/SDL_image.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/os_defines.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/pstl/pstl_config.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stdlib.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_wstdlib.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/limits.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/stdlib_s.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/malloc.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/errno.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/std_abs.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/x86intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/x86gprintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/ia32intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/adxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/bmiintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/bmi2intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/cetintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/cldemoteintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/clflushoptintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/clwbintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/clzerointrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/cmpccxaddintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/enqcmdintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/fxsrintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/lzcntintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/lwpintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/movdirintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mwaitintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mwaitxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/pconfigintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/popcntintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/pkuintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/prfchiintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/raointintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/rdseedintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/rtmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/serializeintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/sgxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/tbmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/tsxldtrkintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/uintrintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/waitpkgintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/wbnoinvdintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsaveintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavecintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsaveoptintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavesintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xtestintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/hresetintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/usermsrintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/immintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xmmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/emmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/pmmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/tmmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/smmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/wmmintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxvnniintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxifmaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxvnniint8intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxvnniint16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx2intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512fintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512cdintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512bwintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512dqintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vlbwintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vldqintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512ifmaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512ifmavlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vbmiintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vbmivlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vpopcntdqintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vbmi2intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vbmi2vlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vnniintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vnnivlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vpopcntdqvlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512bitalgintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512bitalgvlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vp2intersectintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512vp2intersectvlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512fp16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512fp16vlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/shaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/sm3intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/sha512intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/sm4intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/fmaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/f16cintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/gfniintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/vaesintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/vpclmulqdqintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512bf16vlintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx512bf16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avxneconvertintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxtileintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxint8intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxbf16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxcomplexintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxavx512intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxtf32intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxtransposeintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxfp8intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/prfchwintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/keylockerintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxfp16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2mediaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2-512mediaintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2convertintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2-512convertintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2bf16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2-512bf16intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2satcvtintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2-512satcvtintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2minmaxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2-512minmaxintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2copyintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/movrsintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxmovrsintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm3dnow.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/fma4intrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/ammintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xopintrin.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/cpuid.h \
- D:/Library/SDL2/include/SDL_events.h D:/Library/SDL2/include/SDL_video.h \
- D:/Library/SDL2/include/SDL_pixels.h D:/Library/SDL2/include/SDL_rect.h \
- D:/Library/SDL2/include/SDL_surface.h \
- D:/Library/SDL2/include/SDL_blendmode.h \
- D:/Library/SDL2/include/SDL_keyboard.h \
- D:/Library/SDL2/include/SDL_keycode.h \
- D:/Library/SDL2/include/SDL_scancode.h \
- D:/Library/SDL2/include/SDL_mouse.h \
- D:/Library/SDL2/include/SDL_joystick.h \
- D:/Library/SDL2/include/SDL_guid.h \
- D:/Library/SDL2/include/SDL_gamecontroller.h \
- D:/Library/SDL2/include/SDL_sensor.h D:/Library/SDL2/include/SDL_quit.h \
- D:/Library/SDL2/include/SDL_gesture.h \
- D:/Library/SDL2/include/SDL_touch.h \
- D:/Library/SDL2/include/SDL_filesystem.h \
- D:/Library/SDL2/include/SDL_haptic.h \
- D:/Library/SDL2/include/SDL_hidapi.h D:/Library/SDL2/include/SDL_hints.h \
- D:/Library/SDL2/include/SDL_loadso.h D:/Library/SDL2/include/SDL_log.h \
- D:/Library/SDL2/include/SDL_messagebox.h \
- D:/Library/SDL2/include/SDL_metal.h D:/Library/SDL2/include/SDL_power.h \
- D:/Library/SDL2/include/SDL_render.h D:/Library/SDL2/include/SDL_shape.h \
- D:/Library/SDL2/include/SDL_system.h D:/Library/SDL2/include/SDL_timer.h \
- D:/Library/SDL2/include/SDL_version.h \
- D:/Library/SDL2/include/SDL_locale.h D:/Library/SDL2/include/SDL_misc.h \
- D:/Library/SDL2/include/SDL_mixer.h D:/Library/SDL2/include/SDL_ttf.h \
- D:/Library/SDL2/include/SDL.h D:\Game\SDLShooter\src\object.h \
- D:\Game\SDLShooter\src\System.h D:/Library/SDL2/include/SDL_image.h \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/string \
- D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/requires_hosted.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stringfwd.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/memoryfwd.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/char_traits.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/postypes.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cwchar \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/wchar.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/corecrt_wctype.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/_mingw_stat64.h \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/swprintf.inl \
- D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/type_traits \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/version.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/allocator.h \
@@ -265,6 +155,17 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/hash_bytes.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/string_view.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/ext/string_conversions.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cstdlib \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/stdlib.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/limits.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/sec_api/stdlib_s.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/stdlib.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/malloc.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
+ D:/PathVariable/mingw64/x86_64-w64-mingw32/include/errno.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/std_abs.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cstdio \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/cerrno \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/charconv.h \
@@ -348,6 +249,11 @@ CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj: \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/vector.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/uniform_int_dist.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/x86_64-w64-mingw32/bits/opt_random.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/pmmintrin.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/emmintrin.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xmmintrin.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mmintrin.h \
+ D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mwaitintrin.h \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/random.tcc \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/numeric \
  D:/PathVariable/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/c++/bits/stl_numeric.h \

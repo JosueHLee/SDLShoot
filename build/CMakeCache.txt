@@ -268,6 +268,18 @@ SDL2_mixer_DIR:PATH=D:/Library/SDL2/cmake
 //The directory containing a CMake configuration file for SDL2_ttf.
 SDL2_ttf_DIR:PATH=D:/Library/SDL2/cmake
 
+//The directory containing a CMake configuration file for SDL3.
+SDL3_DIR:PATH=D:/Library/SDL3/cmake
+
+//The directory containing a CMake configuration file for SDL3_image.
+SDL3_image_DIR:PATH=D:/Library/SDL3/cmake
+
+//The directory containing a CMake configuration file for SDL3_mixer.
+SDL3_mixer_DIR:PATH=D:/Library/SDL3/cmake
+
+//The directory containing a CMake configuration file for SDL3_ttf.
+SDL3_ttf_DIR:PATH=D:/Library/SDL3/cmake
+
 //Value Computed by CMake
 SDLShooter_BINARY_DIR:STATIC=D:/Game/SDLShooter/build
 
@@ -276,6 +288,33 @@ SDLShooter_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
 SDLShooter_SOURCE_DIR:STATIC=D:/Game/SDLShooter
+
+//Detected architecture ARM32
+SDL_CPU_ARM32:BOOL=0
+
+//Detected architecture ARM64
+SDL_CPU_ARM64:BOOL=0
+
+//Detected architecture ARM64EC
+SDL_CPU_ARM64EC:BOOL=0
+
+//Detected architecture EMSCRIPTEN
+SDL_CPU_EMSCRIPTEN:BOOL=0
+
+//Detected architecture LOONGARCH64
+SDL_CPU_LOONGARCH64:BOOL=0
+
+//Detected architecture POWERPC32
+SDL_CPU_POWERPC32:BOOL=0
+
+//Detected architecture POWERPC64
+SDL_CPU_POWERPC64:BOOL=0
+
+//Detected architecture X64
+SDL_CPU_X64:BOOL=1
+
+//Detected architecture X86
+SDL_CPU_X86:BOOL=0
 
 
 ########################
@@ -438,6 +477,8 @@ CMAKE_STRIP-ADVANCED:INTERNAL=1
 CMAKE_TAPI-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
+//Result of TRY_COMPILE
+SDL_CPU_CHECK_ALL:INTERNAL=TRUE
 //linker supports push/pop state
 _CMAKE_CXX_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=FALSE
 //linker supports push/pop state

@@ -214,11 +214,10 @@ D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/SceneTitle.cpp.obj
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/src/SceneEnd.cpp.obj
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/build.make
-D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2main.lib
-D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2.lib
-D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2_image.lib
-D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2_mixer.lib
-D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL2/cmake/../lib/x64/SDL2_ttf.lib
+D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL3/lib/x64/SDL3.lib
+D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL3/cmake/../lib/x64/SDL3_image.lib
+D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL3/cmake/../lib/x64/SDL3_mixer.lib
+D:/Game/SDLShooter/SDLShooter-Windows.exe: D:/Library/SDL3/cmake/../lib/x64/SDL3_ttf.lib
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/linkLibs.rsp
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/objects1.rsp
 D:/Game/SDLShooter/SDLShooter-Windows.exe: CMakeFiles/SDLShooter-Windows.dir/link.txt

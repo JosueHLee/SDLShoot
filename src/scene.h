@@ -1,8 +1,8 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include <SDL.h>
-#include <SDL_mixer.h>
+#include <SDL3/SDL.h>
+#include <SDL3_mixer/SDL_mixer.h>
 //此处解决循环依赖问题，详见前向声明
 class Game;
 
@@ -20,7 +20,8 @@ class Scene
 
   protected:
     Game &game;
-    Mix_Music *bgm;
+    MIX_Audio *bgm;
+    MIX_Track *bgm_track;
     
 };
 

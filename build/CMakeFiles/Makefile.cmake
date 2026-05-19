@@ -44,14 +44,15 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/3.31.6-msvc6/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.31.6-msvc6/CMakeRCCompiler.cmake"
   "CMakeFiles/3.31.6-msvc6/CMakeSystem.cmake"
-  "D:/Library/SDL2/cmake/sdl2-config-version.cmake"
-  "D:/Library/SDL2/cmake/sdl2-config.cmake"
-  "D:/Library/SDL2/cmake/sdl2_image-config-version.cmake"
-  "D:/Library/SDL2/cmake/sdl2_image-config.cmake"
-  "D:/Library/SDL2/cmake/sdl2_mixer-config-version.cmake"
-  "D:/Library/SDL2/cmake/sdl2_mixer-config.cmake"
-  "D:/Library/SDL2/cmake/sdl2_ttf-config-version.cmake"
-  "D:/Library/SDL2/cmake/sdl2_ttf-config.cmake"
+  "D:/Library/SDL3/cmake/SDL3Config.cmake"
+  "D:/Library/SDL3/cmake/SDL3ConfigVersion.cmake"
+  "D:/Library/SDL3/cmake/SDL3_imageConfig.cmake"
+  "D:/Library/SDL3/cmake/SDL3_imageConfigVersion.cmake"
+  "D:/Library/SDL3/cmake/SDL3_mixerConfig.cmake"
+  "D:/Library/SDL3/cmake/SDL3_mixerConfigVersion.cmake"
+  "D:/Library/SDL3/cmake/SDL3_ttfConfig.cmake"
+  "D:/Library/SDL3/cmake/SDL3_ttfConfigVersion.cmake"
+  "D:/Library/SDL3/cmake/sdlcpu.cmake"
   )
 
 # The corresponding makefile is:

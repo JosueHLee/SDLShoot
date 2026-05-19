@@ -72,7 +72,12 @@
 				{
 					"backtrace" : 2,
 					"isSystem" : true,
-					"path" : "D:/Library/SDL2/cmake/../include"
+					"path" : "D:/Library/SDL3/include"
+				},
+				{
+					"backtrace" : 2,
+					"isSystem" : true,
+					"path" : "D:/Library/SDL3/cmake/../include"
 				}
 			],
 			"language" : "CXX",
@@ -112,27 +117,22 @@
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "D:\\Library\\SDL2\\cmake\\..\\lib\\x64\\SDL2main.lib",
+				"fragment" : "D:\\Library\\SDL3\\lib\\x64\\SDL3.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "D:\\Library\\SDL2\\cmake\\..\\lib\\x64\\SDL2.lib",
+				"fragment" : "D:\\Library\\SDL3\\cmake\\..\\lib\\x64\\SDL3_image.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "D:\\Library\\SDL2\\cmake\\..\\lib\\x64\\SDL2_image.lib",
+				"fragment" : "D:\\Library\\SDL3\\cmake\\..\\lib\\x64\\SDL3_mixer.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "D:\\Library\\SDL2\\cmake\\..\\lib\\x64\\SDL2_mixer.lib",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 2,
-				"fragment" : "D:\\Library\\SDL2\\cmake\\..\\lib\\x64\\SDL2_ttf.lib",
+				"fragment" : "D:\\Library\\SDL3\\cmake\\..\\lib\\x64\\SDL3_ttf.lib",
 				"role" : "libraries"
 			},
 			{

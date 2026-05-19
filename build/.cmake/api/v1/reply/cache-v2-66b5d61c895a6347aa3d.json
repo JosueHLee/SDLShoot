@@ -1382,6 +1382,54 @@
 			"value" : "D:/Library/SDL2/cmake"
 		},
 		{
+			"name" : "SDL3_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for SDL3."
+				}
+			],
+			"type" : "PATH",
+			"value" : "D:/Library/SDL3/cmake"
+		},
+		{
+			"name" : "SDL3_image_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for SDL3_image."
+				}
+			],
+			"type" : "PATH",
+			"value" : "D:/Library/SDL3/cmake"
+		},
+		{
+			"name" : "SDL3_mixer_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for SDL3_mixer."
+				}
+			],
+			"type" : "PATH",
+			"value" : "D:/Library/SDL3/cmake"
+		},
+		{
+			"name" : "SDL3_ttf_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for SDL3_ttf."
+				}
+			],
+			"type" : "PATH",
+			"value" : "D:/Library/SDL3/cmake"
+		},
+		{
 			"name" : "SDLShooter_BINARY_DIR",
 			"properties" : 
 			[
@@ -1416,6 +1464,126 @@
 			],
 			"type" : "STATIC",
 			"value" : "D:/Game/SDLShooter"
+		},
+		{
+			"name" : "SDL_CPU_ARM32",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture ARM32"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_ARM64",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture ARM64"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_ARM64EC",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture ARM64EC"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_CHECK_ALL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Result of TRY_COMPILE"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "TRUE"
+		},
+		{
+			"name" : "SDL_CPU_EMSCRIPTEN",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture EMSCRIPTEN"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_LOONGARCH64",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture LOONGARCH64"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_POWERPC32",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture POWERPC32"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_POWERPC64",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture POWERPC64"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
+		},
+		{
+			"name" : "SDL_CPU_X64",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture X64"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "1"
+		},
+		{
+			"name" : "SDL_CPU_X86",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Detected architecture X86"
+				}
+			],
+			"type" : "BOOL",
+			"value" : "0"
 		},
 		{
 			"name" : "_CMAKE_CXX_LINKER_PUSHPOP_STATE_SUPPORTED",

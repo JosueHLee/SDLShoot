@@ -207,24 +207,15 @@
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2-config-version.cmake"
+			"path" : "D:/Library/SDL3/cmake/SDL3ConfigVersion.cmake"
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2-config.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.31/Modules/FeatureSummary.cmake"
+			"path" : "D:/Library/SDL3/cmake/sdlcpu.cmake"
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_image-config-version.cmake"
-		},
-		{
-			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_image-config.cmake"
+			"path" : "D:/Library/SDL3/cmake/SDL3Config.cmake"
 		},
 		{
 			"isCMake" : true,
@@ -233,11 +224,15 @@
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_mixer-config-version.cmake"
+			"path" : "D:/Library/SDL3/cmake/SDL3_imageConfigVersion.cmake"
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_mixer-config.cmake"
+			"path" : "D:/Library/SDL3/cmake/sdlcpu.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/Library/SDL3/cmake/SDL3_imageConfig.cmake"
 		},
 		{
 			"isCMake" : true,
@@ -246,11 +241,32 @@
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_ttf-config-version.cmake"
+			"path" : "D:/Library/SDL3/cmake/SDL3_mixerConfigVersion.cmake"
 		},
 		{
 			"isExternal" : true,
-			"path" : "D:/Library/SDL2/cmake/sdl2_ttf-config.cmake"
+			"path" : "D:/Library/SDL3/cmake/sdlcpu.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/Library/SDL3/cmake/SDL3_mixerConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.31/Modules/FeatureSummary.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/Library/SDL3/cmake/SDL3_ttfConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/Library/SDL3/cmake/sdlcpu.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "D:/Library/SDL3/cmake/SDL3_ttfConfig.cmake"
 		},
 		{
 			"isCMake" : true,
