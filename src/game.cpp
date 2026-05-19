@@ -48,8 +48,9 @@ void Game::init()
     std::cerr << "TTF_Init_Error: " << SDL_GetError() << std::endl;
     isRunning = false;
   }
-  window = SDL_CreateWindow(title, windowWidth, windowHeight, 0);
+  window = SDL_CreateWindow(title, 1600, 1200, 0);
   renderer = SDL_CreateRenderer(window, NULL);
+  SDL_SetRenderLogicalPresentation(renderer, windowWidth, windowHeight, SDL_LOGICAL_PRESENTATION_LETTERBOX);
   
   currentScene = new SceneTitle();
   currentScene->init();

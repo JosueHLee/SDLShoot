@@ -67,8 +67,8 @@ class Game
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
 
-    int windowWidth = 1600;
-    int windowHeight = 1200;
+    int windowWidth = 800;
+    int windowHeight = 600;
     //屏幕边缘
     int margin = 32;
     int windowX = 100;
